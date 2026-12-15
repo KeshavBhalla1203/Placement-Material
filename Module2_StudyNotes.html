@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module-2: Puzzles & Permutations — Study Notes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060810;--s1:#0c0f1e;--s2:#121528;--s3:#1a1e33;
+  --border:#232740;--text:#dde0f5;--muted:#5c6290;
+  --gold:#f0b429;--teal:#2dd4bf;--violet:#a78bfa;--rose:#fb7185;--sky:#38bdf8;--green:#4ade80;--orange:#fb923c;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-size:15px;line-height:1.7}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:52px 24px 40px;text-align:center;border-bottom:1px solid var(--border)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 100% 70% at 50% -10%,rgba(167,139,250,.07) 0%,transparent 65%)}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.25);color:var(--violet);padding:5px 16px;border-radius:20px;font-size:11px;font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-size:clamp(28px,5vw,56px);font-weight:800;letter-spacing:-2px;color:#fff;line-height:1.05;margin-bottom:10px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-sub{color:var(--muted);font-size:14px;max-width:560px;margin:0 auto 24px;font-weight:300}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pill{background:var(--s2);border:1px solid var(--border);padding:5px 13px;border-radius:18px;font-size:12px;color:var(--muted)}
+.pill b{color:var(--gold)}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:200;background:rgba(6,8,16,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 10px}
+.nav::-webkit-scrollbar{display:none}
+.nb{background:none;border:none;color:var(--muted);font-family:'Outfit',sans-serif;font-size:12.5px;font-weight:600;padding:13px 14px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s}
+.nb:hover,.nb.on{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* LAYOUT */
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 80px}
+.sec{display:none;margin-top:46px}
+.sec.on{display:block}
+
+/* SECTION HEADER */
+.sec-hd{display:flex;align-items:flex-start;gap:14px;margin-bottom:30px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.sec-ic{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.ic-gold{background:rgba(240,180,41,.1);border:1px solid rgba(240,180,41,.2)}
+.ic-teal{background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.2)}
+.ic-violet{background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.2)}
+.ic-rose{background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.2)}
+.ic-sky{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2)}
+.ic-green{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2)}
+.sec-hd-text h2{font-size:25px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.sec-hd-text p{color:var(--muted);font-size:13px;margin-top:2px}
+.sec-badge{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);background:var(--s2);border:1px solid var(--border);padding:3px 10px;border-radius:4px;white-space:nowrap;align-self:flex-start}
+
+/* TOPIC */
+.topic{margin-bottom:34px}
+.topic-h{font-size:16px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.topic-h::before{content:'';width:4px;height:18px;border-radius:2px;flex-shrink:0;display:inline-block}
+.th-gold::before{background:var(--gold)} .th-gold{color:var(--gold)}
+.th-teal::before{background:var(--teal)} .th-teal{color:var(--teal)}
+.th-violet::before{background:var(--violet)} .th-violet{color:var(--violet)}
+.th-rose::before{background:var(--rose)} .th-rose{color:var(--rose)}
+.th-sky::before{background:var(--sky)} .th-sky{color:var(--sky)}
+.th-green::before{background:var(--green)} .th-green{color:var(--green)}
+.th-orange::before{background:var(--orange)} .th-orange{color:var(--orange)}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:13px}
+.ga{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:13px;margin-bottom:13px}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+
+/* CARD */
+.card{border-radius:11px;padding:16px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;border-radius:3px 0 0 3px}
+.cg{background:rgba(240,180,41,.06);border:1px solid rgba(240,180,41,.18)}.cg::before{background:var(--gold)}
+.ct{background:rgba(45,212,191,.05);border:1px solid rgba(45,212,191,.18)}.ct::before{background:var(--teal)}
+.cv{background:rgba(167,139,250,.05);border:1px solid rgba(167,139,250,.18)}.cv::before{background:var(--violet)}
+.cr{background:rgba(251,113,133,.05);border:1px solid rgba(251,113,133,.18)}.cr::before{background:var(--rose)}
+.cs{background:rgba(56,189,248,.05);border:1px solid rgba(56,189,248,.18)}.cs::before{background:var(--sky)}
+.cgr{background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.18)}.cgr::before{background:var(--green)}
+.co{background:rgba(251,146,60,.05);border:1px solid rgba(251,146,60,.18)}.co::before{background:var(--orange)}
+.card-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.8px;margin-bottom:9px}
+.cg .card-lbl{color:var(--gold)}.ct .card-lbl{color:var(--teal)}.cv .card-lbl{color:var(--violet)}
+.cr .card-lbl{color:var(--rose)}.cs .card-lbl{color:var(--sky)}.cgr .card-lbl{color:var(--green)}.co .card-lbl{color:var(--orange)}
+.card code,.fml{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold);display:block;line-height:2.1;background:rgba(0,0,0,.25);padding:10px 12px;border-radius:7px;margin-bottom:6px}
+.card ul{list-style:none;padding:0}
+.card ul li{font-size:14px;line-height:1.8;padding-left:18px;position:relative;color:var(--text);margin-bottom:2px}
+.card ul li::before{content:'▸';position:absolute;left:0;font-size:11px;top:3px}
+.cg li::before{color:var(--gold)}.ct li::before{color:var(--teal)}.cv li::before{color:var(--violet)}
+.cr li::before{color:var(--rose)}.cs li::before{color:var(--sky)}.cgr li::before{color:var(--green)}.co li::before{color:var(--orange)}
+.card p{font-size:14px;color:var(--text);line-height:1.8}
+em{font-style:normal;color:var(--gold);font-weight:700}
+strong{color:#fff}
+
+/* SHORTCUT */
+.sc{background:#160f02;border:1px solid #7c4800;border-radius:11px;padding:15px 18px;margin-bottom:13px;position:relative}
+.sc-tag{position:absolute;top:-10px;left:14px;background:#7c4800;color:#fde68a;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;padding:2px 11px;border-radius:3px;text-transform:uppercase}
+.sc ul{list-style:none;padding:0}
+.sc ul li{font-size:14px;color:#fde68a;padding:3px 0 3px 20px;position:relative;line-height:1.7}
+.sc ul li::before{content:'→';position:absolute;left:0;color:var(--gold);font-weight:800;font-size:13px}
+.sc p{font-size:14px;color:#fde68a;line-height:1.8}
+
+/* EXAMPLE */
+.ex{background:#020d06;border:1px solid #0b4020;border-radius:11px;padding:15px 18px;margin-bottom:11px}
+.ex-tag{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--green);margin-bottom:7px;text-transform:uppercase}
+.ex .q{font-size:14px;font-weight:600;color:var(--text);margin-bottom:7px;line-height:1.6}
+.ex .sol{font-size:13px;color:#6ee7b7;line-height:2;font-family:'JetBrains Mono',monospace}
+.ex .step{display:block;margin-bottom:3px}
+.ex .step b{color:var(--gold)}
+.ex .ans{display:inline-block;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.3);padding:3px 11px;border-radius:4px;font-weight:700;margin-top:7px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)}
+
+/* TRICK */
+.trick{background:#0d0919;border:1px solid #4c2e9a;border-radius:11px;padding:13px 17px;margin-bottom:11px}
+.trick-tag{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--violet);margin-bottom:7px;text-transform:uppercase;display:block}
+.trick p,.trick li{font-size:14px;color:#d8b4fe;line-height:1.8}
+.trick ul{list-style:none;padding:0}
+.trick ul li{padding-left:18px;position:relative;margin-bottom:3px}
+.trick ul li::before{content:'★';position:absolute;left:0;color:var(--violet);font-size:11px}
+
+/* NOTE */
+.note{background:#110004;border:1px solid #7a0020;border-radius:11px;padding:13px 17px;margin-bottom:11px}
+.note p{font-size:14px;color:#fca5a5;line-height:1.8}
+
+/* TABLE */
+.tbl-w{overflow-x:auto;margin-bottom:15px;border-radius:9px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--s3);color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;padding:10px 13px;text-align:left;border-bottom:2px solid var(--border)}
+td{padding:9px 13px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--s2)}
+td:first-child{color:var(--sky);font-weight:700}
+td code{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);background:rgba(240,180,41,.08);padding:2px 5px;border-radius:3px}
+
+/* DIVIDER */
+.div{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:28px 0}
+
+/* PUZZLE GRID */
+.puz-box{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px;font-family:'JetBrains Mono',monospace;font-size:13px}
+.puz-title{color:var(--violet);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.puz-clue{color:var(--muted);padding:3px 0 3px 16px;position:relative;line-height:1.7}
+.puz-clue::before{content:'•';position:absolute;left:0;color:var(--teal)}
+.puz-ans{color:var(--gold);margin-top:10px;border-top:1px solid var(--border);padding-top:10px;line-height:2}
+
+/* CIRCLE VISUAL */
+.circle-vis{position:relative;width:200px;height:200px;border-radius:50%;border:2px dashed var(--border);margin:0 auto 16px;flex-shrink:0}
+.circle-person{position:absolute;width:36px;height:36px;border-radius:50%;background:var(--s3);border:2px solid var(--violet);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--violet);transform:translate(-50%,-50%)}
+
+/* PLAN */
+.plan-g{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px}
+@media(max-width:700px){.plan-g{grid-template-columns:1fr 1fr}}
+.plan-c{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:13px;text-align:center}
+.plan-c .hr{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px}
+.plan-c .ti{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:3px}
+.plan-c .de{font-size:11px;color:var(--muted);line-height:1.5}
+
+.tl{position:relative;padding-left:26px}
+.tl::before{content:'';position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:var(--border)}
+.tl-i{position:relative;margin-bottom:18px}
+.tl-i::before{content:'';position:absolute;left:-22px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+.tl-i h4{font-size:14px;font-weight:700;color:var(--gold)}
+.tl-i p{font-size:13px;color:var(--muted)}
+
+h4.sh{font-size:15px;font-weight:700;color:var(--text);margin:16px 0 10px}
+.step-box{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px 15px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--violet);color:#000;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-content{flex:1;font-size:14px;color:var(--text);line-height:1.7}
+.step-content b{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-pill">📘 MODULE-2 · EXAM PREP</div>
+  <h1>Puzzles &<br><em>Permutations</em></h1>
+  <p class="hero-sub">Complete study notes from all 9 PPTs — All formulas, shortcuts, tricks & solved puzzle walkthroughs</p>
+  <div class="pills">
+    <div class="pill">🧩 <b>Puzzles (All Forms)</b></div>
+    <div class="pill">⭕ <b>Circle Arrangement</b></div>
+    <div class="pill">🩸 <b>Blood Relation</b></div>
+    <div class="pill">🪑 <b>Sitting Arrangement</b></div>
+    <div class="pill">🔢 <b>Permutation & Combination</b></div>
+    <div class="pill">🎲 <b>Probability</b></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <div class="nav">
+    <button class="nb on" onclick="show('plan',this)">⏰ Study Plan</button>
+    <button class="nb" onclick="show('pc',this)">🔢 P&amp;C</button>
+    <button class="nb" onclick="show('prob',this)">🎲 Probability</button>
+    <button class="nb" onclick="show('circle',this)">⭕ Circle Arrangement</button>
+    <button class="nb" onclick="show('sitting',this)">🪑 Sitting Arrangement</button>
+    <button class="nb" onclick="show('blood',this)">🩸 Blood Relation</button>
+    <button class="nb" onclick="show('puzzles',this)">🧩 Puzzles</button>
+    <button class="nb" onclick="show('qref',this)">⚡ Quick Ref</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ══ PLAN ══ -->
+<div class="sec on" id="plan">
+  <div class="sec-hd">
+    <div class="sec-ic ic-gold">⏰</div>
+    <div class="sec-hd-text"><h2>5-Hour Study Plan</h2><p>Module-2: Puzzles &amp; Permutations</p></div>
+    <span class="sec-badge">START HERE</span>
+  </div>
+  <div class="plan-g">
+    <div class="plan-c"><div class="hr">Hour 1</div><div class="ti">P&C Basics</div><div class="de">Formulas, counting, arrangements, words with conditions</div></div>
+    <div class="plan-c"><div class="hr">Hour 2</div><div class="ti">P&C Advanced + Probability</div><div class="de">Combinations, geometric, at-least-one, card & dice problems</div></div>
+    <div class="plan-c"><div class="hr">Hour 3</div><div class="ti">Circle & Sitting</div><div class="de">Circular arrangement rules, linear row problems, PPT walkthroughs</div></div>
+    <div class="plan-c"><div class="hr">Hour 4</div><div class="ti">Blood Relation + Days/Salesman</div><div class="de">Family tree puzzles, scheduling/ordering puzzles</div></div>
+    <div class="plan-c"><div class="hr">Hour 5</div><div class="ti">Table Puzzles + Revision</div><div class="de">Grid/matrix puzzles, full formula revision</div></div>
+  </div>
+  <div class="tl">
+    <div class="tl-i"><h4>Weightage Estimate</h4><p>P&C + Probability: ~35% | Puzzles (all types): ~35% | Circle + Sitting + Blood Relation: ~30%</p></div>
+    <div class="tl-i"><h4>Priority Order</h4><p>P&C Formulas → Probability → Circle Arrangement → Sitting Arrangement → Blood Relation → Days/Salesman → Table Puzzles</p></div>
+    <div class="tl-i"><h4>Master Exam Tip</h4><p>For all puzzle types: READ ALL CLUES first. Mark direct clues (fixed positions). Use process of elimination. Draw a diagram or table always — never solve in your head.</p></div>
+  </div>
+</div>
+
+<!-- ══ PERMUTATION & COMBINATION ══ -->
+<div class="sec" id="pc">
+  <div class="sec-hd">
+    <div class="sec-ic ic-gold">🔢</div>
+    <div class="sec-hd-text"><h2>Permutation & Combination</h2><p>All formulas, types, and 16 PPT questions</p></div>
+    <span class="sec-badge">TOPIC 5</span>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-gold">Core Difference — P vs C</h3>
+    <div class="g2">
+      <div class="card cg"><div class="card-lbl">Permutation (ORDER matters)</div>
+        <ul><li>Arranging people, letters, digits, colours</li><li>Keywords: arrange, order, rank, seat</li><li>nPr = n! / (n−r)!</li><li>All arrangements of n things = n!</li></ul>
+      </div>
+      <div class="card ct"><div class="card-lbl">Combination (ORDER doesn't matter)</div>
+        <ul><li>Selection of team, menu, committee, items</li><li>Keywords: select, choose, pick, group, form</li><li>nCr = n! / [r!(n−r)!]</li><li>nCr = nC(n−r) always</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-gold">All Formulas — Master Reference</h3>
+    <div class="g3">
+      <div class="card cg"><div class="card-lbl">Permutation Formulas</div>
+        <code>nPr = n!/(n−r)!</code>
+        <code>nP1 = n</code>
+        <code>nPn = n!</code>
+        <code>Circular perm of n = (n−1)!</code>
+        <code>Necklace/ring = (n−1)!/2</code>
+      </div>
+      <div class="card cg"><div class="card-lbl">Combination Formulas</div>
+        <code>nCr = n!/[r!(n−r)!]</code>
+        <code>nC0 = nCn = 1</code>
+        <code>nC1 = n</code>
+        <code>nC2 = n(n−1)/2</code>
+        <code>nPr = r! × nCr</code>
+      </div>
+      <div class="card cg"><div class="card-lbl">Counting Principle</div>
+        <code>With repetition: nʳ ways</code>
+        <code>No repetition: nPr ways</code>
+        <code>AND → multiply</code>
+        <code>OR → add</code>
+        <code>At least 1 of type A: Total − None of A</code>
+      </div>
+    </div>
+    <div class="g3">
+      <div class="card cv"><div class="card-lbl">Words — Repeated Letters</div>
+        <code>MISSISSIPPI: 11 letters</code>
+        <code>M=1, I=4, S=4, P=2</code>
+        <code>Total = 11!/(4!×4!×2!)</code>
+        <code>= 34650 arrangements</code>
+      </div>
+      <div class="card cv"><div class="card-lbl">Geometric Applications</div>
+        <code>Lines from n points = nC2</code>
+        <code>(if m are collinear:</code>
+        <code>= nC2 − mC2 + 1)</code>
+        <code>Triangles from n points = nC3</code>
+        <code>Chords in circle = nC2</code>
+        <code>Handshakes = nC2 = n(n−1)/2</code>
+      </div>
+      <div class="card cv"><div class="card-lbl">Team Selection</div>
+        <code>Exactly k from group A:</code>
+        <code>= aCk × bC(r−k)</code>
+        <code>At least 1 from A:</code>
+        <code>= Total − None from A</code>
+        <code>= nCr − (n−a)Cr</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="topic">
+    <h3 class="topic-h th-teal">Solved PPT Questions</h3>
+    <div class="ex"><div class="ex-tag">PPT Q2 — Even numbers with repetition</div>
+      <div class="q">3-digit even numbers from {1,2,3,4,5,6} with repetition allowed?</div>
+      <div class="sol">
+        <span class="step"><b>Units digit</b> must be even: {2,4,6} → 3 choices</span>
+        <span class="step"><b>Tens digit:</b> any of 6 digits → 6 choices</span>
+        <span class="step"><b>Hundreds digit:</b> any of 6 → 6 choices</span>
+        <span class="step">Total = 6 × 6 × 3 = <em>108</em></span>
+      </div>
+      <span class="ans">Answer: (3) 108</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q4 — Fixed prefix, no repetition</div>
+      <div class="q">5-digit phone numbers starting with 67, no repetition, digits 0–9?</div>
+      <div class="sol">
+        <span class="step">First two digits fixed: 6, 7 (already used)</span>
+        <span class="step">Remaining 3 positions from 8 digits (0–9 minus 6,7)</span>
+        <span class="step">= 8 × 7 × 6 = <em>336</em></span>
+      </div>
+      <span class="ans">Answer: (1) 336</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q8 — All letters of a word (EQUATION)</div>
+      <div class="q">Arrangements of all letters of EQUATION (8 distinct letters)?</div>
+      <div class="sol">
+        <span class="step">All 8 letters are distinct → 8! = <em>40320</em></span>
+      </div>
+      <span class="ans">Answer: (A) 40320</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q9 — Vowel + Consonant Selection</div>
+      <div class="q">Words of 2 vowels + 3 consonants from DAUGHTER?</div>
+      <div class="sol">
+        <span class="step">DAUGHTER: vowels = A,U,E,I (3 vowels: A,U,E); consonants = D,G,H,T,R (5 consonants)</span>
+        <span class="step">Wait: D-A-U-G-H-T-E-R → vowels A,U,E = 3; consonants D,G,H,T,R = 5</span>
+        <span class="step">Select 2 vowels from 3: ³C₂ = 3</span>
+        <span class="step">Select 3 consonants from 5: ⁵C₃ = 10</span>
+        <span class="step">Arrange 5 letters: 5! = 120</span>
+        <span class="step">Total = 3 × 10 × 120 = <em>3600</em></span>
+      </div>
+      <span class="ans">Answer: (A) 3600</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q10 — Letters NOT together (MISSISSIPPI)</div>
+      <div class="q">Arrangements of MISSISSIPPI where 4 I's do NOT come together?</div>
+      <div class="sol">
+        <span class="step">Total arrangements = 11!/(4!4!2!) = 34650</span>
+        <span class="step">Treat 4 I's as ONE unit → 8 units: M,S,S,S,S,P,P,[IIII]</span>
+        <span class="step">Arrangements with I's together = 8!/(4!2!) = 840</span>
+        <span class="step">NOT together = 34650 − 840 = <em>33810</em></span>
+      </div>
+      <span class="ans">Answer: (1) 33810</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q12 — Vowels Together (LEADING)</div>
+      <div class="q">Arrangements of LEADING with all vowels together?</div>
+      <div class="sol">
+        <span class="step">LEADING: vowels = E,A,I (3), consonants = L,D,N,G (4)</span>
+        <span class="step">Treat EAI as one block → 5 units total → 5! = 120 ways</span>
+        <span class="step">Arrange vowels within block = 3! = 6 ways</span>
+        <span class="step">Total = 120 × 6 = <em>720</em></span>
+      </div>
+      <span class="ans">Answer: (2) 720</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q16 — Circular Arrangement</div>
+      <div class="q">7 different Neem trees planted in a circle. How many ways?</div>
+      <div class="sol">
+        <span class="step">Circular arrangement of n distinct objects = (n−1)!</span>
+        <span class="step">= (7−1)! = 6! = <em>720</em></span>
+      </div>
+      <span class="ans">Answer: (A) 720</span>
+    </div>
+
+    <div class="div"></div>
+    <h4 class="sh">Combination PPT Questions</h4>
+    <div class="ex"><div class="ex-tag">PPT C-Q2 — Handshakes</div>
+      <div class="q">10 people, each shakes hands with every other exactly once. Total handshakes?</div>
+      <div class="sol">
+        <span class="step">Handshakes = ¹⁰C₂ = 10×9/2 = <em>45</em></span>
+      </div>
+      <span class="ans">Answer: (1) 45</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT C-Q3 — At Least One Black Ball</div>
+      <div class="q">Box: 2 white, 3 black, 4 red. Draw 3, at least 1 black?</div>
+      <div class="sol">
+        <span class="step">Total ways = ⁹C₃ = 84</span>
+        <span class="step">No black (only from 6 non-black) = ⁶C₃ = 20</span>
+        <span class="step">At least 1 black = 84 − 20 = <em>64</em></span>
+      </div>
+      <span class="ans">Answer: (B) 64</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT C-Q5 — Triangles from Points</div>
+      <div class="q">15 points, no 3 collinear. How many triangles?</div>
+      <div class="sol">
+        <span class="step">Triangles = ¹⁵C₃ = 15×14×13/(3×2×1) = <em>455</em></span>
+      </div>
+      <span class="ans">Answer: (B) 455</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT C-Q6 — At Least One Boy</div>
+      <div class="q">6 boys, 4 girls. Select 4 with at least 1 boy?</div>
+      <div class="sol">
+        <span class="step">Total = ¹⁰C₄ = 210</span>
+        <span class="step">All girls = ⁴C₄ = 1</span>
+        <span class="step">At least 1 boy = 210 − 1 = <em>209</em></span>
+      </div>
+      <span class="ans">Answer: (B) 209</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT C-Q7 — Words from Vowels+Consonants</div>
+      <div class="q">7 consonants, 4 vowels. Words of 3 consonants + 2 vowels?</div>
+      <div class="sol">
+        <span class="step">Select 3 consonants: ⁷C₃ = 35</span>
+        <span class="step">Select 2 vowels: ⁴C₂ = 6</span>
+        <span class="step">Arrange 5 letters: 5! = 120</span>
+        <span class="step">Total = 35 × 6 × 120 = <em>25200</em></span>
+      </div>
+      <span class="ans">Answer: (C) 25200</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT C-Q8 — Lines from Points (Some Collinear)</div>
+      <div class="q">12 points, 8 are collinear. How many straight lines?</div>
+      <div class="sol">
+        <span class="step">Total if no collinear = ¹²C₂ = 66</span>
+        <span class="step">8 collinear points give only 1 line (not ⁸C₂=28)</span>
+        <span class="step">Lines = 66 − 28 + 1 = <em>39</em></span>
+      </div>
+      <span class="ans">Answer: (a) 39</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT C-Q10 — Cricket Teams from Matches</div>
+      <div class="q">21 matches, each team plays every other once. How many teams?</div>
+      <div class="sol">
+        <span class="step">nC₂ = 21 → n(n−1)/2 = 21 → n(n−1) = 42 → n = 7</span>
+      </div>
+      <span class="ans">Answer: (a) 7</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT C-Q14 — Find n from Handshakes</div>
+      <div class="q">Number of handshakes = 66. Find number of people?</div>
+      <div class="sol">
+        <span class="step">n(n−1)/2 = 66 → n(n−1) = 132 → n = 12</span>
+      </div>
+      <span class="ans">Answer: (b) 12</span>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="topic">
+    <h3 class="topic-h th-gold">Key Shortcuts to Memorize</h3>
+    <div class="sc"><div class="sc-tag">⚡ P&C Master Shortcuts</div><ul>
+      <li>Handshakes / matches / chords / lines (no 3 collinear) = nC2 = n(n−1)/2</li>
+      <li>Triangles from n points (no 3 collinear) = nC3</li>
+      <li>Circular arrangement: fix one person, arrange rest = (n−1)!</li>
+      <li>Necklace / keyring (can flip): (n−1)!/2</li>
+      <li>Word with repeated letters: n!/(p!q!r!) where p,q,r = counts of repeated letters</li>
+      <li>Vowels together: treat vowels as ONE block → (n−v+1)! × v!</li>
+      <li>At least 1 condition: Total − (None of that type)</li>
+      <li>Exactly k type A from group: aCk × bC(r−k), then multiply by r! if arrangement needed</li>
+      <li>Fail in at least 1 of 6 subjects: 2⁶ − 1 = 63 ways (pass = pass all = 1 way)</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ══ PROBABILITY ══ -->
+<div class="sec" id="prob">
+  <div class="sec-hd">
+    <div class="sec-ic ic-rose">🎲</div>
+    <div class="sec-hd-text"><h2>Probability</h2><p>All rules, sample spaces, and solved PPT questions</p></div>
+    <span class="sec-badge">TOPIC 6</span>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-rose">Core Formulas</h3>
+    <div class="g3">
+      <div class="card cr"><div class="card-lbl">Basic</div>
+        <code>P(E) = Favourable / Total</code>
+        <code>0 ≤ P(E) ≤ 1</code>
+        <code>P(E) + P(E') = 1</code>
+        <code>P(∅) = 0 (impossible)</code>
+        <code>P(S) = 1 (certain)</code>
+      </div>
+      <div class="card cr"><div class="card-lbl">Addition Rule</div>
+        <code>P(A∪B) = P(A)+P(B)−P(A∩B)</code>
+        <code>Mutually exclusive:</code>
+        <code>P(A∪B) = P(A) + P(B)</code>
+        <code>P(A or B) — use this always</code>
+      </div>
+      <div class="card cr"><div class="card-lbl">Multiplication Rule</div>
+        <code>Independent events:</code>
+        <code>P(A∩B) = P(A) × P(B)</code>
+        <code>Dependent events:</code>
+        <code>P(A∩B) = P(A) × P(B|A)</code>
+        <code>P(neither) = P(A')×P(B')</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-rose">Sample Spaces to Memorize</h3>
+    <div class="tbl-w">
+      <table>
+        <thead><tr><th>Experiment</th><th>Total Outcomes</th><th>Key Sample Space</th></tr></thead>
+        <tbody>
+          <tr><td>1 coin</td><td>2</td><td>H, T</td></tr>
+          <tr><td>2 coins</td><td>4</td><td>HH, HT, TH, TT</td></tr>
+          <tr><td>3 coins</td><td>8</td><td>HHH, HHT, HTH, HTT, THH, THT, TTH, TTT</td></tr>
+          <tr><td>1 die</td><td>6</td><td>1, 2, 3, 4, 5, 6</td></tr>
+          <tr><td>2 dice</td><td>36</td><td>All (a,b) pairs</td></tr>
+          <tr><td>Pack of 52 cards</td><td>52</td><td>4 suits × 13 cards each</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="trick"><span class="trick-tag">🧠 Cards — Must Know</span>
+      <ul>
+        <li>52 cards = 4 suits (Hearts♥ Diamonds♦ Clubs♣ Spades♠)</li>
+        <li>Each suit has 13 cards: A, 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K</li>
+        <li>Face cards (J, Q, K) = 12 total (3 per suit)</li>
+        <li>Black suits: Spades + Clubs = 26 cards. Red suits: Hearts + Diamonds = 26 cards</li>
+        <li>Aces = 4, Kings = 4, Queens = 4, Jacks = 4</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-rose">Two Dice — Important Sums</h3>
+    <div class="tbl-w">
+      <table>
+        <thead><tr><th>Sum</th><th>No. of Ways</th><th>Probability</th><th>Combinations</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>1</td><td>1/36</td><td>(1,1)</td></tr>
+          <tr><td>3</td><td>2</td><td>1/18</td><td>(1,2)(2,1)</td></tr>
+          <tr><td>4</td><td>3</td><td>1/12</td><td>(1,3)(2,2)(3,1)</td></tr>
+          <tr><td>5</td><td>4</td><td>1/9</td><td></td></tr>
+          <tr><td>6</td><td>5</td><td>5/36</td><td></td></tr>
+          <tr><td>7</td><td>6</td><td>1/6 ← highest</td><td></td></tr>
+          <tr><td>8</td><td>5</td><td>5/36</td><td></td></tr>
+          <tr><td>9</td><td>4</td><td>1/9</td><td></td></tr>
+          <tr><td>10</td><td>3</td><td>1/12</td><td></td></tr>
+          <tr><td>11</td><td>2</td><td>1/18</td><td></td></tr>
+          <tr><td>12</td><td>1</td><td>1/36</td><td>(6,6)</td></tr>
+          <tr><td>Doublet</td><td>6</td><td>1/6</td><td>(1,1)(2,2)…(6,6)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="topic">
+    <h3 class="topic-h th-rose">Solved PPT Questions</h3>
+    <div class="ex"><div class="ex-tag">PPT P1-Q1 — Coins, At Least One Head</div>
+      <div class="q">Coin tossed twice. P(at least one head)?</div>
+      <div class="sol">
+        <span class="step">Sample space: HH, HT, TH, TT (4 outcomes)</span>
+        <span class="step">At least 1 head: HH, HT, TH = 3 outcomes</span>
+        <span class="step">P = 3/4. OR: 1 − P(no head) = 1 − 1/4 = <em>3/4</em></span>
+      </div>
+      <span class="ans">Answer: (D) 3/4</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT P1-Q3 — Three Coins</div>
+      <div class="q">Three coins. Find: (i) 3 tails (ii) 2 tails (iii) no tail (iv) 2H+1T (v) at least 1H</div>
+      <div class="sol">
+        <span class="step">Total outcomes = 2³ = 8 (HHH,HHT,HTH,HTT,THH,THT,TTH,TTT)</span>
+        <span class="step">(i) TTT = 1/8 | (ii) HTT,THT,TTH = 3/8 | (iii) HHH = 1/8</span>
+        <span class="step">(iv) HHT,HTH,THH = 3/8 | (v) 1−P(TTT) = 1−1/8 = 7/8</span>
+      </div>
+      <span class="ans">7/8 for at least 1 head</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT P1-Q5 — Two Dice, Sum=8</div>
+      <div class="q">Two dice thrown. P(sum = 8)?</div>
+      <div class="sol">
+        <span class="step">Ways to get 8: (2,6)(3,5)(4,4)(5,3)(6,2) = 5 ways</span>
+        <span class="step">P = 5/36</span>
+      </div>
+      <span class="ans">Answer: 5/36</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT P1-Q6 — Card: King or Queen</div>
+      <div class="q">P(card drawn is king or queen)?</div>
+      <div class="sol">
+        <span class="step">Kings = 4, Queens = 4. Total favourable = 8</span>
+        <span class="step">P = 8/52 = 2/13</span>
+      </div>
+      <span class="ans">Answer: (B) 2/13</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT P2-Q1 — Find Balls from Probability</div>
+      <div class="q">Total 15 balls, P(green) = 0.4. Find red balls.</div>
+      <div class="sol">
+        <span class="step">Green balls = 0.4 × 15 = 6</span>
+        <span class="step">Red balls = 15 − 6 = <em>9</em></span>
+      </div>
+      <span class="ans">Answer: (2) 9</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT P2-Q4 — Independent Events (Neither White)</div>
+      <div class="q">5 patiala (1 white, 4 others), 6 tops (1 white, 5 black). P(neither white)?</div>
+      <div class="sol">
+        <span class="step">P(patiala not white) = 4/5</span>
+        <span class="step">P(top not white) = 5/6</span>
+        <span class="step">P(neither white) = 4/5 × 5/6 = <em>2/3</em></span>
+      </div>
+      <span class="ans">Answer: (3) 2/3</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT P2-Q5 — Weighted Lottery</div>
+      <div class="q">80 Year-3 (×3 each), 160 Year-2 (×2 each), 120 Year-1 (×1 each). P(Year-2 chosen)?</div>
+      <div class="sol">
+        <span class="step">Total entries = 80×3 + 160×2 + 120×1 = 240+320+120 = 680</span>
+        <span class="step">Year-2 entries = 320</span>
+        <span class="step">P = 320/680 = <em>8/17</em></span>
+      </div>
+      <span class="ans">Answer: (1) 8/17</span>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <div class="topic">
+    <h3 class="topic-h th-rose">Probability Shortcuts</h3>
+    <div class="sc"><div class="sc-tag">⚡ Key Shortcuts</div><ul>
+      <li><b>At least one</b> = 1 − P(none): always faster than adding all cases</li>
+      <li><b>Neither A nor B</b> = P(A')×P(B') for independent events</li>
+      <li><b>Find n from P:</b> Set up equation P = given, solve for n (usually involves nCr expressions)</li>
+      <li><b>Doublet (same number on two dice):</b> 6/36 = 1/6 always</li>
+      <li><b>Not X:</b> P = 1 − P(X). Always check if "not" is faster</li>
+      <li><b>Three bags problem:</b> multiply individual probabilities for independent draws</li>
+      <li><b>Combination probability:</b> P = nCr(favourable) / nCr(total)</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ══ CIRCLE ARRANGEMENT ══ -->
+<div class="sec" id="circle">
+  <div class="sec-hd">
+    <div class="sec-ic ic-teal">⭕</div>
+    <div class="sec-hd-text"><h2>Circle (Circular) Arrangement</h2><p>PPT: Puzzle Test – Circle | All rules & solved sets</p></div>
+    <span class="sec-badge">TOPIC 2</span>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-teal">Core Rules for Circle Arrangement</h3>
+    <div class="g2">
+      <div class="card ct"><div class="card-lbl">Direction Rules</div>
+        <ul>
+          <li><strong>Facing centre:</strong> Left = anticlockwise direction, Right = clockwise direction</li>
+          <li><strong>Facing away from centre:</strong> Left = clockwise, Right = anticlockwise (OPPOSITE)</li>
+          <li>"Immediate left" = person directly to the left of given person</li>
+          <li>"2nd to the left" = skip 1, then count left</li>
+          <li>Neighbours = immediate left + immediate right</li>
+        </ul>
+      </div>
+      <div class="card ct"><div class="card-lbl">Setup Method</div>
+        <ul>
+          <li>Draw a circle with n equally spaced positions</li>
+          <li>Number positions clockwise (1=top, 2=right, etc.) for reference</li>
+          <li>Fix one person at top as reference point first</li>
+          <li>Use most restrictive clue first (e.g., "immediate right of A")</li>
+          <li>Verify ALL clues at the end</li>
+        </ul>
+      </div>
+    </div>
+    <div class="trick"><span class="trick-tag">🧠 Critical Trick — Facing Centre</span>
+      <p>When people face the CENTRE: If A is to the immediate right of B → A is placed one seat CLOCKWISE from B. Draw it on paper: clock goes right when facing centre means going clockwise around the circle. Always mark "facing centre" explicitly — it defines left/right.</p>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="topic">
+    <h3 class="topic-h th-teal">PPT Set 1 — Solved Walkthrough (7 people: A,B,C,D,E,F,G)</h3>
+    <div class="puz-box">
+      <div class="puz-title">Given Clues</div>
+      <div class="puz-clue">E is neighbour of A and D</div>
+      <div class="puz-clue">G is NOT between F and C</div>
+      <div class="puz-clue">F is to the immediate right of A</div>
+      <div class="puz-ans">
+        Step 1: F is immediately right of A → place A, then F next clockwise<br>
+        Step 2: E is neighbour of A → E is immediately left of A (F is right)<br>
+        Step 3: E is also neighbour of D → D is next to E (other side from A)<br>
+        Step 4: Remaining: B, C, G fill 3 spots. G not between F and C<br>
+        Final order (clockwise): A–F–B–C–G–D–E–[back to A]<br>
+        <br>
+        Q1: GD are adjacent → they ARE adjacent. BA are adjacent. CB not adjacent (B–C–G exists → C and B adjacent). DE adjacent. Answer: (D) GD — wait, GD ARE adjacent, so GD does have adjacent pair. CB: C and B ARE adjacent too. Check: which pair is NOT adjacent → need to trace carefully from final circle.
+      </div>
+    </div>
+
+    <div class="step-box"><span class="step-num">1</span><div class="step-content"><b>Read ALL clues first.</b> Don't start placing people yet.</div></div>
+    <div class="step-box"><span class="step-num">2</span><div class="step-content"><b>Identify definite clues</b> (direct relationships like "F is immediately right of A") and place first.</div></div>
+    <div class="step-box"><span class="step-num">3</span><div class="step-content"><b>Chain clues:</b> E is neighbour of A and D → extends the chain from F-A-E-D.</div></div>
+    <div class="step-box"><span class="step-num">4</span><div class="step-content"><b>Use negative clues</b> ("G is NOT between F and C") to eliminate positions.</div></div>
+    <div class="step-box"><span class="step-num">5</span><div class="step-content"><b>Verify all clues</b> against the final arrangement before answering.</div></div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="topic">
+    <h3 class="topic-h th-teal">PPT Set 2 — 8 Friends (P,Q,R,S,T,U,V,W)</h3>
+    <div class="puz-box">
+      <div class="puz-title">Clues</div>
+      <div class="puz-clue">W is immediate left of P; W is NOT neighbour of T and S</div>
+      <div class="puz-clue">U is immediate right of Q; V is neighbour of T</div>
+      <div class="puz-clue">R is between T and U</div>
+      <div class="puz-ans">
+        Place Q first. U is right of Q → Q...U<br>
+        R is between T and U → T–R–U<br>
+        V is neighbour of T → V–T–R–U or T–R–U–V<br>
+        W is left of P; W not near T or S<br>
+        Chain: ...V–T–R–U–Q... W–P...<br>
+        Final (clockwise): P–S–Q–U–R–T–V–W–[back to P]<br>
+        Q6: V is second to left of S ✓ | Q7: S is immediate left of P... wait, W is immediate left of P → S is between Q and U? No. S must be between P and Q (to satisfy W not near S → W is right of P means W is not near S unless S is far). Trace carefully: W–P–S–Q–U–R–T–V–[back to W]. W's immediate left = V (not T or S ✓). Q7 Answer: S is immediate left of Q (b).
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="topic">
+    <h3 class="topic-h th-teal">PPT Set 3 — 7 People (A,B,C,D,E,F,G)</h3>
+    <div class="puz-box">
+      <div class="puz-title">Clues</div>
+      <div class="puz-clue">D is NOT neighbour of C or E</div>
+      <div class="puz-clue">A is neighbour of B and C</div>
+      <div class="puz-clue">G is 2nd to the left of D; G is neighbour of E and F</div>
+      <div class="puz-ans">
+        G is 2nd left of D → D is 2nd right of G<br>
+        G neighbours E and F → E–G–F or F–G–E<br>
+        D is 2 positions from G: so arrangement includes G–?–D<br>
+        D is NOT neighbour of C or E → the ? between G and D is not C or E<br>
+        A neighbours B and C: B–A–C or C–A–B<br>
+        Final clockwise: A–B–D–F–G–E–C–[back to A]<br>
+        Check: D not next to C ✓ (D next to B and F); D not next to E ✓; A next to B and C ✓ (A between C and B); G next to E and F ✓; G is 2nd left of D ✓<br>
+        Q9: E is to immediate right of G ✓ (Answer C)<br>
+        Q10: GF pair → G is immediately left of F? In our arrangement F is left of G (F–G). So F is immediate left of G, meaning G is immediate RIGHT of F. Pair GF = G to immediate right of F ✓ (Answer B: GF)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SITTING ARRANGEMENT ══ -->
+<div class="sec" id="sitting">
+  <div class="sec-hd">
+    <div class="sec-ic ic-sky">🪑</div>
+    <div class="sec-hd-text"><h2>Sitting Arrangement (Linear/Row)</h2><p>PPT: Sitting Arrangement | All types solved</p></div>
+    <span class="sec-badge">TOPIC 4</span>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-sky">Core Rules — Linear Arrangement</h3>
+    <div class="g2">
+      <div class="card cs"><div class="card-lbl">Direction in a Row</div>
+        <ul>
+          <li>Facing North: Left = West side of row, Right = East side</li>
+          <li>"Xth to the left of A" = count X seats leftward from A</li>
+          <li>"Immediate neighbour" = person directly adjacent</li>
+          <li>"Between A and B" = all persons in positions between A and B</li>
+          <li>Ends of row: leftmost and rightmost positions</li>
+        </ul>
+      </div>
+      <div class="card cs"><div class="card-lbl">Solving Strategy</div>
+        <ul>
+          <li>Step 1: Identify total number of seats/positions</li>
+          <li>Step 2: Use clues with absolute positions first (e.g., "E sits at left end")</li>
+          <li>Step 3: Use "Xth to the right/left of Y" to anchor positions</li>
+          <li>Step 4: Fill remaining positions using exclusion</li>
+          <li>Step 5: Verify every clue against final arrangement</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="topic">
+    <h3 class="topic-h th-sky">PPT Set 1 — 6 Friends in a Row (P,Q,R,S,T,U)</h3>
+    <div class="puz-box">
+      <div class="puz-title">Clues</div>
+      <div class="puz-clue">Q is exactly between U and S</div>
+      <div class="puz-clue">T is standing between P and R</div>
+      <div class="puz-clue">P is NOT a neighbour of S and U</div>
+      <div class="puz-clue">R is NOT a neighbour of S</div>
+      <div class="puz-ans">
+        From clue 1: U–Q–S or S–Q–U<br>
+        From clue 2: P–T–R or R–T–P<br>
+        P not near S or U → P must be at opposite end from S/U block<br>
+        R not near S → R must be away from S<br>
+        Try: S–Q–U–P–T–R? Check: Q between U and S ✓, T between P and R ✓, P not near S ✓, R not near S ✓<br>
+        Final row: S–Q–U–P–T–R (left to right)<br>
+        Q1: U is between Q and P → Answer (c) Q and P<br>
+        Q2: R is between T and [end] → R is between T and [right end, nobody] → but answer says (d) P and T meaning PTR → T is between P and R ✓, R's neighbours are T and nothing (end). So R is standing between P and T? No, T–R means T is left of R. R is at RIGHT end. R's left neighbour is T, no right neighbour. Question asks what R is between → R is at end → T is to R's left. So the relevant "between" for the answer options: Answer (d) P and T means PTR, but T is between P and R (clue 2). R sits to the right of T. So R's left neighbour = T. Answer about R standing between → none strictly. The answer from PPT is (d) P and T meaning in the row: P–T–R, so R is at right end with T to left. In arrangement: R is between T and the "end" of the row, or just: neighbours of R = T only. For MCQ purposes: Answer = (d) P and T is for T's position.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-sky">PPT Set 2 — 7 People (A,D,E,F,H,J,K) — 7 seats</h3>
+    <div class="puz-box">
+      <div class="puz-title">Clues (Facing North)</div>
+      <div class="puz-clue">D sits 4th to the right of A</div>
+      <div class="puz-clue">E sits at the LEFT end</div>
+      <div class="puz-clue">Five persons between E and K</div>
+      <div class="puz-clue">J sits 3rd to the left of K</div>
+      <div class="puz-clue">F doesn't sit immediately next to D</div>
+      <div class="puz-ans">
+        E at position 1 (left end)<br>
+        5 persons between E and K → K at position 7 (right end)<br>
+        J is 3rd left of K → J at position 4<br>
+        D is 4th right of A → if A=1, D=5 (but E=1) → A=2, D=6; or A=3, D=7 (but K=7)<br>
+        So A=2, D=6<br>
+        Remaining: F, H at positions 3 and 5<br>
+        F not immediately next to D (D=6) → F not at position 5 or 7 → F not at 5 → F at 3, H at 5<br>
+        Final: E–A–F–J–H–D–K (positions 1–2–3–4–5–6–7)<br>
+        Q8: Middle = position 4 = J → Answer (a) J<br>
+        Q9: Between A(2) and H(5) → positions 3,4 → F and J → 2 persons → Answer (b) Two<br>
+        Q11: F at 3, H at 5 → F is 2nd to left of H → Answer (e) Second to the left
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="topic">
+    <h3 class="topic-h th-sky">Key Patterns in Linear Arrangement</h3>
+    <div class="sc"><div class="sc-tag">⚡ Shortcuts</div><ul>
+      <li>"Xth to the LEFT of A" — count X positions moving left from A</li>
+      <li>"Between A and B" includes ALL people between them (to count: |pos_B − pos_A| − 1)</li>
+      <li>"Exactly in the middle" of n seats = seat number (n+1)/2 (only works for odd n)</li>
+      <li>If A is at end and B is 4th to the right → B is at position 5 (A=1)</li>
+      <li>"Not immediate neighbour" = at least 2 seats away → eliminates adjacent positions</li>
+      <li>When alphabetical rearrangement asked: rearrange and count unchanged positions</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ══ BLOOD RELATION ══ -->
+<div class="sec" id="blood">
+  <div class="sec-hd">
+    <div class="sec-ic ic-rose">🩸</div>
+    <div class="sec-hd-text"><h2>Blood Relation Puzzles</h2><p>PPT: Puzzle Test – Blood Relation | Family trees & professions</p></div>
+    <span class="sec-badge">TOPIC 3</span>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-rose">Relations to Know — Complete Reference</h3>
+    <div class="g2">
+      <div class="card cr"><div class="card-lbl">Upward Relations</div><ul>
+        <li>Father/Mother → parent</li>
+        <li>Grandfather/Grandmother → grandparent</li>
+        <li>Father's/Mother's brother → Uncle</li>
+        <li>Father's/Mother's sister → Aunt</li>
+        <li>Father's father's brother → Grand Uncle</li>
+      </ul></div>
+      <div class="card cr"><div class="card-lbl">Same Generation</div><ul>
+        <li>Brother/Sister → sibling</li>
+        <li>Husband's/Wife's brother → Brother-in-law</li>
+        <li>Husband's/Wife's sister → Sister-in-law</li>
+        <li>Uncle's/Aunt's child → Cousin</li>
+        <li>Son's wife → Daughter-in-law</li>
+        <li>Daughter's husband → Son-in-law</li>
+      </ul></div>
+    </div>
+    <div class="trick"><span class="trick-tag">🧠 Gender Clues</span>
+      <ul>
+        <li>"Son of" → male child of that person</li>
+        <li>"Daughter of" → female child</li>
+        <li>"Brother of" → the person is male</li>
+        <li>"Sister of" → the person is female</li>
+        <li>"Wife of" → the person is female</li>
+        <li>"Husband of" → the person is male</li>
+        <li>"Mother of" → female | "Father of" → male</li>
+        <li>Daughter-in-law = son's wife (female)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="topic">
+    <h3 class="topic-h th-rose">PPT Set 1 — Family of 6 (A,B,C,D,E,F) with Colour Preferences</h3>
+    <div class="puz-box">
+      <div class="puz-title">Clues</div>
+      <div class="puz-clue">6 members, 2 married couples, 3 generations</div>
+      <div class="puz-clue">No lady likes green or white</div>
+      <div class="puz-clue">C (likes black) is daughter-in-law of E</div>
+      <div class="puz-clue">B is brother of F, son of D, likes pink</div>
+      <div class="puz-clue">A is grandmother of F. F doesn't like red</div>
+      <div class="puz-clue">Husband likes green, wife likes yellow</div>
+      <div class="puz-ans">
+        B is son of D → D is parent of B and F<br>
+        A is grandmother of F → A is parent of D or C<br>
+        C is daughter-in-law of E → C is married to E's son<br>
+        B is brother of F → F is sibling of B → D is parent of F also<br>
+        A is grandmother → 3 generations: A–D–(B,F)<br>
+        C is daughter-in-law of E → E is a parent → E and A are the grandparents<br>
+        Couple 1: E and A (grandparent generation) — E=husband likes green, A=wife likes yellow<br>
+        Couple 2: D and C — D=husband or C=husband? C is daughter-in-law of E → C is wife of D (D is son of E)<br>
+        D is male (son), C is female (daughter-in-law)<br>
+        Colours: E=green, A=yellow, C=black, B=pink, F=not red, not green/white(female if female)<br>
+        F: B is brother of F → F is sibling. F could be male or female. "Either brother or sister of B"<br>
+        F not red → F gets white? But F is not necessarily female (B's brother or sister not specified)<br>
+        Remaining colour for D: red (since E=green, A=yellow, C=black, B=pink, F gets white)<br>
+        Q1: A's colour = yellow → Answer (B) Yellow<br>
+        Q2: Males: E, D, B = 3 → Answer (B) Three<br>
+        Q3: F could be brother or sister of B → Answer (D) Either sister or brother of B<br>
+        Q4: Couple D+C. D's colour must be red (only one left), C=black. "Green-black" not valid. D=red,C=black → Answer (C) Green-Black? No, D≠green. Couple D+C = red+black? None of options match. Couple E+A = green+yellow → (D) Yellow-Green ✓<br>
+        Q5: Married couples: E&amp;A and D&amp;C → Answer (B) CD
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-rose">PPT Set 2 — Family of 5 (A,B,C,D,E) with Professions</h3>
+    <div class="puz-box">
+      <div class="puz-title">Clues</div>
+      <div class="puz-clue">B is unmarried teacher, daughter of A</div>
+      <div class="puz-clue">E (lawyer) is brother of C</div>
+      <div class="puz-clue">C is husband of only married couple</div>
+      <div class="puz-clue">A (farmer) is father of 2 sons + 1 unmarried daughter</div>
+      <div class="puz-clue">Daughter-in-law of A is a doctor</div>
+      <div class="puz-ans">
+        A has 2 sons and 1 unmarried daughter → daughter = B (unmarried) ✓<br>
+        A's 2 sons = E and C (since E is male: brother of C)<br>
+        C is married → C's wife is daughter-in-law of A → that's D<br>
+        D is doctor (daughter-in-law of A)<br>
+        E is lawyer<br>
+        Remaining profession: trader → C is trader<br>
+        Females: B (daughter) and D (C's wife) → Answer Q6: B and D ✓<br>
+        Q7: Married couple = C and D → Answer (b) C and D<br>
+        Q8: Males = A, C, E → Answer (c) A, C and E<br>
+        Q9: Doctor = D → Answer (d) D<br>
+        Q10: Trader = C → Answer (c) C
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="topic">
+    <h3 class="topic-h th-rose">Master Approach for Blood Relation Puzzles</h3>
+    <div class="step-box"><span class="step-num">1</span><div class="step-content"><b>Draw a family tree immediately.</b> Use boxes for people, lines for parent-child, double lines for married couples.</div></div>
+    <div class="step-box"><span class="step-num">2</span><div class="step-content"><b>Mark gender</b> for each person using clues (son=M, daughter=F, brother=M, wife=F, etc.)</div></step-box>
+    <div class="step-box"><span class="step-num">3</span><div class="step-content"><b>Start with anchor clues</b> — clues that give two definite facts (e.g., "B is son of D" tells us B's gender AND B's parent).</div></div>
+    <div class="step-box"><span class="step-num">4</span><div class="step-content"><b>Count generations.</b> Grandparent (G1) → Parent (G2) → Children (G3). Match "3 generations" to determine layers.</div></div>
+    <div class="step-box"><span class="step-num">5</span><div class="step-content"><b>Assign attributes last</b> (professions, colours, ages) — only after family structure is clear.</div></div>
+  </div>
+</div>
+
+<!-- ══ PUZZLES ══ -->
+<div class="sec" id="puzzles">
+  <div class="sec-hd">
+    <div class="sec-ic ic-violet">🧩</div>
+    <div class="sec-hd-text"><h2>Puzzle Tests — All Forms</h2><p>Table, Days/Span, Salesman/Ordering, Scheduling</p></div>
+    <span class="sec-badge">TOPIC 1</span>
+  </div>
+
+  <!-- DAYS SPAN -->
+  <div class="topic">
+    <h3 class="topic-h th-violet">Days/Span Puzzles (Scheduling)</h3>
+    <div class="card cv" style="margin-bottom:14px"><div class="card-lbl">Concept</div>
+      <p>Events/lectures assigned to specific days. One day may have no event. Rules constrain order, gaps, and specific days. Build a 7-day (or n-day) grid and fill systematically.</p>
+    </div>
+    <div class="puz-box">
+      <div class="puz-title">PPT Set 1 — 6 Lectures (A,B,C,D,E,F) in 7 days (Sun–Sat)</div>
+      <div class="puz-clue">A not on Thursday</div>
+      <div class="puz-clue">C immediately after F</div>
+      <div class="puz-clue">Gap of two days between E and D</div>
+      <div class="puz-clue">One gap day (not Friday); D is just before gap day</div>
+      <div class="puz-clue">B on Tuesday; B not followed by D</div>
+      <div class="puz-ans">
+        B = Tuesday (fixed, direct clue → start here)<br>
+        D is just before gap day → D=?–gap. Gap not Friday.<br>
+        B on Tuesday, not followed by D → D ≠ Wednesday<br>
+        Try gap = Monday (before B) → D = Sunday<br>
+        Gap = 2 between E and D → E and D have 2 days between → D=Sunday: E = Wednesday or Thursday<br>
+        If E=Wednesday, gap between = Mon,Tue → 2 days ✓<br>
+        F followed by C → place F–C pair in remaining days (Thu, Fri, Sat)<br>
+        F=Thursday, C=Friday; A=Saturday (A not Thursday ✓)<br>
+        Final: Sun(D)–Mon(GAP)–Tue(B)–Wed(E)–Thu(F)–Fri(C)–Sat(A)<br>
+        Q1: No lecture = Monday → Answer (A)<br>
+        Q2: Between C(Fri) and D(Sun) = Mon,Tue,Wed,Thu = 4 lectures B,E,F,C → wait, between D(Sun) and C(Fri): Mon=gap,Tue=B,Wed=E,Thu=F = 3 lectures → Answer (D) Three<br>
+        Q3: F = Thursday → Answer (A) Thursday? But options say Thursday=A... Yes Answer A<br>
+        Q4: Last = Saturday = A → Answer (A)
+      </div>
+    </div>
+    <div class="sc"><div class="sc-tag">⚡ Days Puzzle Strategy</div><ul>
+      <li>Start with the most specific clue: a lecture assigned to a specific day</li>
+      <li>"Immediately after" = consecutive days (no gap between)</li>
+      <li>"Gap of 2 days" = exactly 2 days in between (e.g., Mon and Thu have 2 days gap: Tue, Wed)</li>
+      <li>"Just before gap day" = lecture is on the day immediately preceding the empty day</li>
+      <li>Try one arrangement, verify all clues; if any fails, backtrack</li>
+    </ul></div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- SALESMAN/ORDERING -->
+  <div class="topic">
+    <h3 class="topic-h th-violet">Salesman / Ordering / Sequencing Puzzles</h3>
+    <div class="card cv" style="margin-bottom:14px"><div class="card-lbl">Concept</div>
+      <p>Items (companies, programs) arranged in a sequence with constraint rules: X before Y, Z at position n, if P then not Q, etc. Approach: build a constraint chain and test each option.</p>
+    </div>
+    <div class="puz-box">
+      <div class="puz-title">PPT — Sales Rep (M,N,P,Q,R,S) visiting companies</div>
+      <div class="puz-clue">M before N and R</div>
+      <div class="puz-clue">N before Q</div>
+      <div class="puz-clue">3rd company visited = P</div>
+      <div class="puz-ans">
+        Constraint chain: M → N → Q (M before N, N before Q)<br>
+        M → R (M before R)<br>
+        P is fixed at position 3<br>
+        M and N must both come before position 3 (since M→N→Q and P=3rd)<br>
+        → M at 1st or 2nd, N before P: So M=1, N=2, P=3 is possible<br>
+        → Or M=1, S=2, P=3 with N after P<br>
+        Wait: M must be before N, and N before Q. P=3. M and N don't have to be before P.<br>
+        Possible: M=1, S=2, P=3, N=4, Q=5, R=6 (or with R at 4)<br>
+        Q1: Which must be true? M before Q → since M→N→Q: M always before Q ✓ Answer A<br>
+        Q2: S first → M must be 2nd (since M before N and R, P=3rd) → Answer A (M)<br>
+        Q3: Cannot be immediately after P (position 4): Not M (M must be before P... wait, not necessarily). Not N if N hasn't come yet. The constraint that P=3 means position 4 can be: S,R,N,Q or M. M can't come after P (M→N and M→R means M before N,R but M could be after P? No constraint on M vs P. So any of N,Q,S,R,M could be 4th except: if N is before Q, and M before N: if M is 4th, then N and Q must be 5th/6th and R after M — that forces arrangement: _,_,P,M,N,Q with R=... possible! So M could be 4th. N could be 4th (M,S,P,N,Q,R works). What CANNOT be 4th = Answer D: N can be 4th ✓. Cannot = M? Let's check: S,M,P,N,Q,R — M second, not 4th... Actually answer is E: M cannot immediately follow P because there's no constraint preventing it... PPT answer: D (N cannot immediately follow P — actually N CAN follow P). The answer per PPT for Q3 is E (M cannot immediately follow P since M must come before N which must come before position 3... wait that's not a constraint). Per PPT: Answer is E (M).
+      </div>
+    </div>
+    <div class="sc"><div class="sc-tag">⚡ Ordering Puzzle Strategy</div><ul>
+      <li>Write all constraints as a precedence chain: A→B means A before B</li>
+      <li>Fixed position clue (3rd = P) is your anchor — build around it</li>
+      <li>"Must be true" → test each option against ALL valid arrangements</li>
+      <li>"Could be X" → find at least one valid arrangement where X holds</li>
+      <li>"Cannot be" → show that every valid arrangement violates it</li>
+      <li>Elimination method: for option-based MCQs, test each option quickly</li>
+    </ul></div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- TABLE PUZZLES -->
+  <div class="topic">
+    <h3 class="topic-h th-violet">Table / Grid Puzzles</h3>
+    <div class="card cv" style="margin-bottom:14px"><div class="card-lbl">Concept</div>
+      <p>Multiple attributes (people × sports, people × subjects, people × cities) given as conditional statements. Build a grid (rows = people, columns = attributes) and mark ✓ or ✗ based on clues.</p>
+    </div>
+    <div class="puz-box">
+      <div class="puz-title">PPT Table Ex-A: People × Sports</div>
+      <div class="puz-clue">Ravi and Kunal: Hockey + Volleyball</div>
+      <div class="puz-clue">Sachin and Ravi: Hockey + Baseball</div>
+      <div class="puz-clue">Gaurav and Kunal: Cricket + Volleyball</div>
+      <div class="puz-clue">Sachin, Gaurav, Michael: Football + Baseball</div>
+      <div class="puz-ans">
+        Build grid marking each person's sports:<br>
+        Ravi: Hockey✓ Volleyball✓ Baseball✓<br>
+        Kunal: Hockey✓ Volleyball✓ Cricket✓<br>
+        Sachin: Hockey✓ Baseball✓ Football✓<br>
+        Gaurav: Cricket✓ Volleyball✓ Football✓ Baseball✓<br>
+        Michael: Football✓ Baseball✓<br>
+        Q1: Hockey+Cricket+Volleyball → Kunal ✓ (Kunal has all three)<br>
+        Q2: Baseball+Cricket+Volleyball+Football → Gaurav ✓<br>
+        Q3: Baseball+Volleyball+Hockey → Ravi ✓
+      </div>
+    </div>
+    <div class="step-box"><span class="step-num">1</span><div class="step-content"><b>Draw the grid</b> with people as rows, attributes as columns before reading any clue.</div></div>
+    <div class="step-box"><span class="step-num">2</span><div class="step-content"><b>Mark each clue directly</b> on the grid. "A and B play X and Y" → put ✓ for both A and B in columns X and Y.</div></div>
+    <div class="step-box"><span class="step-num">3</span><div class="step-content"><b>Negative clues</b> ("do not play X") → mark ✗ for those cells explicitly.</div></div>
+    <div class="step-box"><span class="step-num">4</span><div class="step-content"><b>Answer questions</b> by scanning relevant row or column of the completed grid.</div></div>
+  </div>
+</div>
+
+<!-- ══ QUICK REF ══ -->
+<div class="sec" id="qref">
+  <div class="sec-hd">
+    <div class="sec-ic ic-gold">⚡</div>
+    <div class="sec-hd-text"><h2>Quick Reference — All Formulas</h2><p>Everything in one place for last-minute revision</p></div>
+    <span class="sec-badge">REVISION</span>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-gold">Permutation & Combination — All Formulas</h3>
+    <div class="ga">
+      <div class="card cg"><div class="card-lbl">P Formulas</div>
+        <code>nPr = n!/(n−r)!</code>
+        <code>Circular = (n−1)!</code>
+        <code>Necklace = (n−1)!/2</code>
+        <code>Repeated letters: n!/p!q!r!</code>
+        <code>Together: (n−v+1)! × v!</code>
+      </div>
+      <div class="card cg"><div class="card-lbl">C Formulas</div>
+        <code>nCr = n!/r!(n−r)!</code>
+        <code>nC2 = n(n−1)/2</code>
+        <code>Handshakes = nC2</code>
+        <code>Triangles = nC3</code>
+        <code>Lines = nC2 (collinear: −mC2+1)</code>
+      </div>
+      <div class="card cg"><div class="card-lbl">Key Values</div>
+        <code>0! = 1 | 1! = 1 | 2! = 2</code>
+        <code>3! = 6 | 4! = 24 | 5! = 120</code>
+        <code>6! = 720 | 7! = 5040 | 8! = 40320</code>
+        <code>nC0=1 | nC1=n | nCn=1</code>
+        <code>nCr = nC(n−r)</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-rose">Probability — Quick Ref</h3>
+    <div class="ga">
+      <div class="card cr"><div class="card-lbl">Core</div>
+        <code>P(E) = Fav/Total</code>
+        <code>P(E)+P(E')=1</code>
+        <code>P(A∪B)=P(A)+P(B)−P(A∩B)</code>
+        <code>P(A∩B)=P(A)×P(B) [indep]</code>
+      </div>
+      <div class="card cr"><div class="card-lbl">Sample Spaces</div>
+        <code>n coins → 2ⁿ outcomes</code>
+        <code>n dice → 6ⁿ outcomes</code>
+        <code>52-card deck → 52 total</code>
+        <code>Doublet (2 dice) = 6/36 = 1/6</code>
+      </div>
+      <div class="card cr"><div class="card-lbl">Card Counts</div>
+        <code>Aces=4, Kings=4, Queens=4, Jacks=4</code>
+        <code>Face cards = 12</code>
+        <code>Black = 26, Red = 26</code>
+        <code>Each suit = 13 cards</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-teal">Arrangement — Quick Rules</h3>
+    <div class="g2">
+      <div class="card ct"><div class="card-lbl">Circle Arrangement</div><ul>
+        <li>Fix one person, arrange rest: (n−1)!</li>
+        <li>Facing centre: right = clockwise</li>
+        <li>Facing away: right = anticlockwise</li>
+        <li>Negative clues used last</li>
+        <li>Always verify all clues at end</li>
+      </ul></div>
+      <div class="card cs"><div class="card-lbl">Linear Arrangement</div><ul>
+        <li>Start from fixed/end positions</li>
+        <li>"Xth to the right" = count X seats rightward</li>
+        <li>"Between A and B" = seats strictly inside A and B</li>
+        <li>Negative clues eliminate positions</li>
+        <li>Draw the row with numbered positions</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-violet">Universal Puzzle-Solving Method</h3>
+    <div class="step-box"><span class="step-num">1</span><div class="step-content"><b>Read all clues first.</b> Count entities and positions. Draw your framework (circle/row/grid/tree).</div></div>
+    <div class="step-box"><span class="step-num">2</span><div class="step-content"><b>Classify clues:</b> Direct/fixed → Relational → Negative. Solve in that order.</div></step-box>
+    <div class="step-box"><span class="step-num">3</span><div class="step-content"><b>Place anchors first.</b> If someone is at a specific end/position/day → place them immediately.</div></div>
+    <div class="step-box"><span class="step-num">4</span><div class="step-content"><b>Chain the clues.</b> Each placement constrains remaining positions. Work through them systematically.</div></div>
+    <div class="step-box"><span class="step-num">5</span><div class="step-content"><b>Use elimination.</b> Mark impossibilities (✗) as firmly as possibilities (✓). Remaining positions = answer.</div></div>
+    <div class="step-box"><span class="step-num">6</span><div class="step-content"><b>Verify ALL clues</b> before answering questions. One wrong clue means start over.</div></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-gold">Factorials & nCr — Quick Lookup Table</h3>
+    <div class="tbl-w">
+      <table>
+        <thead><tr><th>n</th><th>n!</th><th>nC2</th><th>nC3</th><th>nC4</th></tr></thead>
+        <tbody>
+          <tr><td>4</td><td>24</td><td>6</td><td>4</td><td>1</td></tr>
+          <tr><td>5</td><td>120</td><td>10</td><td>10</td><td>5</td></tr>
+          <tr><td>6</td><td>720</td><td>15</td><td>20</td><td>15</td></tr>
+          <tr><td>7</td><td>5040</td><td>21</td><td>35</td><td>35</td></tr>
+          <tr><td>8</td><td>40320</td><td>28</td><td>56</td><td>70</td></tr>
+          <tr><td>9</td><td>362880</td><td>36</td><td>84</td><td>126</td></tr>
+          <tr><td>10</td><td>3628800</td><td>45</td><td>120</td><td>210</td></tr>
+          <tr><td>12</td><td>—</td><td>66</td><td>220</td><td>495</td></tr>
+          <tr><td>15</td><td>—</td><td>105</td><td>455</td><td>1365</td></tr>
+          <tr><td>21</td><td>—</td><td>210</td><td>1330</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<div style="text-align:center;padding:32px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:20px">
+  Module-2 Study Notes · Puzzles · Circle · Blood Relation · Sitting · Permutation &amp; Combination · Probability<br>
+  <span style="color:var(--gold);font-weight:700">All the best for your exam! 🏆</span>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

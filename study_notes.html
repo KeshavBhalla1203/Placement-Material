@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Study Notes — Data Interpretation, Data Sufficiency & Decision Making</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-light: #3a3a5c;
+    --paper: #fafaf7;
+    --paper-dark: #f0efe8;
+    --rule: #d4d0c4;
+
+    --blue: #1b4f8a;
+    --blue-mid: #2563a8;
+    --blue-light: #dce8f5;
+    --blue-pale: #eef4fb;
+
+    --green: #1a5c38;
+    --green-mid: #22753f;
+    --green-light: #d8f0e4;
+    --green-pale: #edf7f2;
+
+    --orange: #b84a0c;
+    --orange-mid: #d45a14;
+    --orange-light: #fce8da;
+    --orange-pale: #fef4ee;
+
+    --purple: #4a2080;
+    --purple-mid: #6030a0;
+    --purple-light: #ede5f8;
+    --purple-pale: #f5f0fd;
+
+    --red: #9b2226;
+    --red-light: #fce8e8;
+
+    --gold: #b8860b;
+    --gold-light: #fff8e1;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── SIDEBAR NAV ── */
+  #sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 240px;
+    background: var(--ink);
+    color: #ccc;
+    padding: 0;
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+  #sidebar-header {
+    padding: 22px 18px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  #sidebar-header .logo {
+    font-family: var(--font-display);
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.3;
+  }
+  #sidebar-header .title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 6px;
+    line-height: 1.3;
+  }
+  #sidebar nav { padding: 12px 0; flex: 1; }
+  .nav-section { margin-bottom: 4px; }
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    padding: 10px 18px 4px;
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 18px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .nav-link:hover, .nav-link.active {
+    color: #fff;
+    background: rgba(255,255,255,0.06);
+    border-left-color: var(--gold);
+  }
+  .nav-link .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN CONTENT ── */
+  #main {
+    margin-left: 240px;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 60px 64px 52px;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(43,99,182,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 200px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(90,48,160,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  #hero h1 {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    margin-bottom: 36px;
+  }
+  .badge-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .badge {
+    padding: 7px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .badge-blue { background: var(--blue); color: #fff; }
+  .badge-orange { background: var(--orange); color: #fff; }
+  .badge-purple { background: var(--purple); color: #fff; }
+  .badge-green { background: var(--green); color: #fff; }
+
+  .study-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    max-width: 700px;
+  }
+  .hour-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .hour-card .hour-num {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .hour-card .hour-topic {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+
+  /* ── CONTENT SECTIONS ── */
+  .section {
+    padding: 52px 64px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section:last-child { border-bottom: none; }
+
+  /* Section headers */
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid;
+  }
+  .section-icon {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .section-header-text .section-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 4px;
+  }
+  .section-header h2 {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .section-header .section-desc {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-top: 4px;
+  }
+
+  /* Blue section */
+  .sec-blue .section-header { border-color: var(--blue); }
+  .sec-blue .section-icon { background: var(--blue-light); color: var(--blue); }
+  .sec-blue .section-header h2 { color: var(--blue); }
+
+  /* Orange section */
+  .sec-orange .section-header { border-color: var(--orange); }
+  .sec-orange .section-icon { background: var(--orange-light); color: var(--orange); }
+  .sec-orange .section-header h2 { color: var(--orange); }
+
+  /* Purple section */
+  .sec-purple .section-header { border-color: var(--purple); }
+  .sec-purple .section-icon { background: var(--purple-light); color: var(--purple); }
+  .sec-purple .section-header h2 { color: var(--purple); }
+
+  /* Green section */
+  .sec-green .section-header { border-color: var(--green); }
+  .sec-green .section-icon { background: var(--green-light); color: var(--green); }
+  .sec-green .section-header h2 { color: var(--green); }
+
+  /* Red section */
+  .sec-red .section-header { border-color: var(--red); }
+  .sec-red .section-icon { background: var(--red-light); color: var(--red); }
+  .sec-red .section-header h2 { color: var(--red); }
+
+  /* ── SUB-HEADINGS ── */
+  h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 28px 0 12px;
+  }
+  h4 {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-light);
+    margin: 22px 0 10px;
+  }
+
+  p { margin-bottom: 12px; }
+
+  /* ── HIGHLIGHT BOXES ── */
+  .box {
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 18px 0;
+    border-left: 4px solid;
+  }
+  .box-title {
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+  }
+  .box ul { padding-left: 18px; }
+  .box ul li { margin-bottom: 5px; font-size: 14px; }
+
+  .box-blue { background: var(--blue-pale); border-color: var(--blue); }
+  .box-blue .box-title { color: var(--blue); }
+  .box-orange { background: var(--orange-pale); border-color: var(--orange); }
+  .box-orange .box-title { color: var(--orange); }
+  .box-purple { background: var(--purple-pale); border-color: var(--purple); }
+  .box-purple .box-title { color: var(--purple); }
+  .box-green { background: var(--green-pale); border-color: var(--green); }
+  .box-green .box-title { color: var(--green); }
+  .box-red { background: var(--red-light); border-color: var(--red); }
+  .box-red .box-title { color: var(--red); }
+  .box-gold { background: var(--gold-light); border-color: var(--gold); }
+  .box-gold .box-title { color: var(--gold); }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; margin: 18px 0; border-radius: 8px; border: 1px solid var(--rule); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead tr { background: var(--ink); color: #fff; }
+  thead th {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  tbody tr:nth-child(even) { background: var(--paper-dark); }
+  tbody tr:nth-child(odd) { background: #fff; }
+  tbody td { padding: 10px 14px; border-bottom: 1px solid var(--rule); line-height: 1.5; vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody td:first-child { font-weight: 600; color: var(--ink-light); }
+  .table-blue thead tr { background: var(--blue); }
+  .table-orange thead tr { background: var(--orange); }
+  .table-green thead tr { background: var(--green); }
+  .table-purple thead tr { background: var(--purple); }
+  .table-red thead tr { background: var(--red); }
+
+  /* ── ANSWER OPTION GRID ── */
+  .answer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .answer-card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .answer-badge {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .answer-card .ans-text { font-size: 13.5px; line-height: 1.5; }
+  .answer-card .ans-label { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; color: var(--ink-light); }
+
+  /* ── STEPS ── */
+  .steps { counter-reset: steps; margin: 16px 0; }
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .step::before {
+    counter-increment: steps;
+    content: counter(steps);
+    width: 28px; height: 28px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step p { margin: 0; font-size: 14.5px; }
+
+  /* For orange steps */
+  .steps-orange .step::before { background: var(--orange); }
+  .steps-green .step::before { background: var(--green); }
+  .steps-purple .step::before { background: var(--purple); }
+  .steps-red .step::before { background: var(--red); }
+
+  /* ── BULLET LISTS ── */
+  .bullet-list { list-style: none; padding: 0; margin: 10px 0; }
+  .bullet-list li {
+    padding: 4px 0 4px 22px;
+    position: relative;
+    font-size: 14.5px;
+  }
+  .bullet-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-size: 12px;
+    top: 6px;
+  }
+  .bullet-orange li::before { color: var(--orange); }
+  .bullet-green li::before { color: var(--green); }
+  .bullet-purple li::before { color: var(--purple); }
+  .bullet-red li::before { color: var(--red); }
+
+  /* ── PRACTICE Q ── */
+  .practice-q {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    margin: 16px 0;
+    overflow: hidden;
+  }
+  .pq-header {
+    padding: 12px 16px;
+    background: var(--paper-dark);
+    border-bottom: 1px solid var(--rule);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .pq-num {
+    background: var(--blue);
+    color: #fff;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pq-orange .pq-num { background: var(--orange); }
+  .pq-green .pq-num { background: var(--green); }
+  .pq-body { padding: 14px 16px; }
+  .pq-info {
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--ink-light);
+    background: var(--paper-dark);
+    padding: 8px 12px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+  }
+  .pq-body ul { padding-left: 18px; margin-bottom: 10px; }
+  .pq-body ul li { margin-bottom: 4px; font-size: 14px; }
+  .answer-tag {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .answer-tag-orange { background: var(--orange); }
+  .answer-tag-green { background: var(--green); }
+  .answer-tag-red { background: var(--red); }
+
+  /* ── FORMULA GRID ── */
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .formula-card {
+    background: var(--ink);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .formula-card .formula-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .formula-card .formula-expr {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: #e8e8e8;
+    line-height: 1.6;
+  }
+
+  /* ── TOPIC CARDS ── */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .topic-card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px;
+    border-top: 4px solid var(--blue);
+  }
+  .topic-card h4 {
+    margin-top: 0;
+    color: var(--blue);
+    margin-bottom: 10px;
+  }
+  .topic-card ul { padding-left: 16px; }
+  .topic-card ul li { font-size: 13.5px; margin-bottom: 4px; }
+  .tc-orange { border-top-color: var(--orange); }
+  .tc-orange h4 { color: var(--orange); }
+  .tc-green { border-top-color: var(--green); }
+  .tc-green h4 { color: var(--green); }
+  .tc-purple { border-top-color: var(--purple); }
+  .tc-purple h4 { color: var(--purple); }
+  .tc-red { border-top-color: var(--red); }
+  .tc-red h4 { color: var(--red); }
+
+  /* ── INLINE HIGHLIGHTS ── */
+  .hl { font-weight: 700; }
+  .hl-blue { color: var(--blue); }
+  .hl-orange { color: var(--orange); }
+  .hl-green { color: var(--green); }
+  .hl-red { color: var(--red); }
+  .hl-purple { color: var(--purple); }
+  code {
+    font-family: var(--font-mono);
+    background: var(--paper-dark);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  /* ── ANSWER KEY TABLE ── */
+  .ak-table thead tr { background: #1a1a2e; }
+  .ak-pass { color: var(--green); font-weight: 700; }
+  .ak-fail { color: var(--red); font-weight: 700; }
+  .ak-refer { color: var(--orange); font-weight: 700; }
+
+  /* ── FOOTER ── */
+  #footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 32px 64px;
+    font-size: 13px;
+  }
+  #footer .good-luck {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    #sidebar { display: none; }
+    #main { margin-left: 0; }
+    .section { page-break-inside: avoid; }
+  }
+
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; }
+    #hero, .section { padding: 32px 24px; }
+  }
+
+  /* ── SCROLL FADE-IN ── */
+  .fade-in { opacity: 0; transform: translateY(14px); transition: opacity 0.4s ease, transform 0.4s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════ SIDEBAR ════════════════════════════ -->
+<nav id="sidebar">
+  <div id="sidebar-header">
+    <div class="logo">Study Notes</div>
+    <div class="title">DI · DS · Decision Making</div>
+  </div>
+  <nav>
+    <div class="nav-section">
+      <div class="nav-section-label">Overview</div>
+      <a href="#hero" class="nav-link"><span class="dot" style="background:#b8860b"></span>Cover & Study Plan</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Module 3</div>
+      <a href="#sec-ds" class="nav-link"><span class="dot" style="background:#2563a8"></span>Data Sufficiency</a>
+      <a href="#sec-dm" class="nav-link"><span class="dot" style="background:#d45a14"></span>Decision Making</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Module 4 — DI</div>
+      <a href="#sec-core" class="nav-link"><span class="dot" style="background:#6030a0"></span>Core Formulas</a>
+      <a href="#sec-table" class="nav-link"><span class="dot" style="background:#2563a8"></span>Table Graph</a>
+      <a href="#sec-bar" class="nav-link"><span class="dot" style="background:#22753f"></span>Bar Graph</a>
+      <a href="#sec-line" class="nav-link"><span class="dot" style="background:#6030a0"></span>Line Graph</a>
+      <a href="#sec-mix" class="nav-link"><span class="dot" style="background:#d45a14"></span>Mixed Graph</a>
+      <a href="#sec-missing" class="nav-link"><span class="dot" style="background:#9b2226"></span>Missing Value</a>
+      <a href="#sec-nvr" class="nav-link"><span class="dot" style="background:#555"></span>Non-Verbal Reasoning</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Revision</div>
+      <a href="#sec-strategy" class="nav-link"><span class="dot" style="background:#b8860b"></span>Exam Strategy</a>
+      <a href="#sec-answers" class="nav-link"><span class="dot" style="background:#1a5c38"></span>Answer Key</a>
+    </div>
+  </nav>
+</nav>
+
+<!-- ════════════════════════════════════ MAIN ════════════════════════════════ -->
+<main id="main">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-eyebrow">Exam Preparation · Complete Revision Guide</div>
+    <h1>Study Notes<br>for Your Exam</h1>
+    <p class="hero-sub">Data Interpretation · Data Sufficiency · Decision Making · Non-Verbal Reasoning — everything you need in one place, with formulas, shortcuts and solved examples from your PPTs.</p>
+    <div class="badge-row">
+      <span class="badge badge-blue">Data Sufficiency</span>
+      <span class="badge badge-orange">Decision Making</span>
+      <span class="badge badge-purple">Data Interpretation</span>
+      <span class="badge badge-green">Non-Verbal Reasoning</span>
+    </div>
+    <p style="font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:12px; text-transform:uppercase; letter-spacing:1px;">5-Hour Study Plan</p>
+    <div class="study-plan-grid">
+      <div class="hour-card"><span class="hour-num">1</span><div class="hour-topic">Data Sufficiency<br>Concepts + 20 Q</div></div>
+      <div class="hour-card"><span class="hour-num">2</span><div class="hour-topic">Decision Making<br>Concepts + 20 Q</div></div>
+      <div class="hour-card"><span class="hour-num">3</span><div class="hour-topic">Table & Bar<br>Graph DI</div></div>
+      <div class="hour-card"><span class="hour-num">4</span><div class="hour-topic">Line, Mixed &<br>Missing Graph</div></div>
+      <div class="hour-card" style="border-color:rgba(184,134,11,0.4);"><span class="hour-num" style="color:#fff">5</span><div class="hour-topic" style="color:rgba(255,255,255,0.8)">Full Timed<br>Revision</div></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SECTION 1: DATA SUFFICIENCY
+       ══════════════════════════════════════════════════════════ -->
+  <section class="section sec-blue fade-in" id="sec-ds">
+    <div class="section-header">
+      <div class="section-icon">🔍</div>
+      <div class="section-header-text">
+        <div class="section-num">Section 1</div>
+        <h2>Data Sufficiency</h2>
+        <div class="section-desc">Decide if statements are enough to answer a question — without actually solving it.</div>
+      </div>
+    </div>
+
+    <p><span class="hl hl-blue">What is Data Sufficiency?</span> You are given a question and two statements (I and II). You must decide whether the data provided is sufficient to answer the question. You do <em>not</em> need to find the actual answer — just check if a unique answer <em>can</em> be determined.</p>
+
+    <h3>The 5 Standard Answer Options</h3>
+    <div class="answer-grid">
+      <div class="answer-card"><div class="answer-badge">A</div><div><div class="ans-label">Statement I only</div><div class="ans-text">Statement I ALONE is sufficient; Statement II alone is NOT.</div></div></div>
+      <div class="answer-card"><div class="answer-badge">B</div><div><div class="ans-label">Statement II only</div><div class="ans-text">Statement II ALONE is sufficient; Statement I alone is NOT.</div></div></div>
+      <div class="answer-card"><div class="answer-badge">C</div><div><div class="ans-label">Either alone</div><div class="ans-text">EITHER statement alone is sufficient (both work independently).</div></div></div>
+      <div class="answer-card"><div class="answer-badge" style="background:#9b2226">D</div><div><div class="ans-label">Neither works</div><div class="ans-text">NEITHER alone NOR both together are sufficient.</div></div></div>
+      <div class="answer-card"><div class="answer-badge" style="background:#1a5c38">E</div><div><div class="ans-label">Both together</div><div class="ans-text">BOTH statements TOGETHER are necessary (neither alone is enough).</div></div></div>
+    </div>
+
+    <div class="box box-gold">
+      <div class="box-title">⚡ The Golden Rule</div>
+      <p style="font-size:14px;">You don't need to SOLVE — just check if a unique answer <strong>CAN</strong> be found. If the question asks for a number, can a unique value be determined? If Yes/No, can the same answer always result?</p>
+    </div>
+
+    <h3>Step-by-Step Approach (Shortcut Strategy)</h3>
+    <div class="steps">
+      <div class="step"><p><strong>Test Statement I alone.</strong> Can you answer? Yes → Eliminate (B), (D), (E). No → Eliminate (A), (C).</p></div>
+      <div class="step"><p><strong>Test Statement II alone.</strong> Can you answer? Yes → Eliminate (A), (D). No → Eliminate (B), (C).</p></div>
+      <div class="step"><p><strong>If both failed alone, test both together.</strong> Still no? → Answer is <strong>(D)</strong>. Works? → Answer is <strong>(E)</strong>.</p></div>
+    </div>
+
+    <h3>Topic-Wise Approaches & Shortcuts</h3>
+    <div class="topic-grid">
+      <div class="topic-card">
+        <h4>🎂 Age-Based Questions</h4>
+        <ul>
+          <li>Assign variables: Mother = M, Rahul = R</li>
+          <li>Statement gives relationship: R = M − 25</li>
+          <li>To find specific value, need at least one actual age or birth year</li>
+          <li>Two unknowns = need two independent equations</li>
+        </ul>
+        <p style="font-size:13px; color:var(--orange); margin-top:8px;"><strong>Shortcut:</strong> Age difference alone is usually insufficient. You need an anchor value.</p>
+      </div>
+      <div class="topic-card tc-green">
+        <h4>⚖️ Number/Quantity</h4>
+        <ul>
+          <li>Ask: can a unique value be obtained?</li>
+          <li>1/4 of pole = 5 kg → pole = 20 kg → SUFFICIENT</li>
+          <li>3 poles = 2 poles + 20 kg → 1 pole = 20 kg → SUFFICIENT</li>
+        </ul>
+        <p style="font-size:13px; color:var(--green); margin-top:8px;"><strong>Shortcut:</strong> Any single equation with one unknown is usually sufficient.</p>
+      </div>
+      <div class="topic-card tc-orange">
+        <h4>📅 Calendar/Date</h4>
+        <ul>
+          <li>If 1st Sunday = 5th → Sundays: 5, 12, 19, 26 → SUFFICIENT</li>
+          <li>If last day = Friday → count back → find Sunday → SUFFICIENT</li>
+        </ul>
+        <p style="font-size:13px; color:var(--orange); margin-top:8px;"><strong>Shortcut:</strong> Either "first weekday" OR "last day of month" is usually sufficient alone.</p>
+      </div>
+      <div class="topic-card tc-purple">
+        <h4>📊 Ranking/Ordering</h4>
+        <ul>
+          <li>Build inequality chains: A > B > C > D</li>
+          <li>Check if unique extreme position can be found</li>
+          <li>Example: Madan > Kamal > Arvind > Sharad → Sharad is youngest</li>
+        </ul>
+        <p style="font-size:13px; color:var(--purple); margin-top:8px;"><strong>Tip:</strong> Draw the chain before deciding.</p>
+      </div>
+      <div class="topic-card">
+        <h4>👨‍👩‍👧 Blood Relations</h4>
+        <ul>
+          <li>Draw a family tree for each statement</li>
+          <li>Direct chain (husband → son → mother) = usually sufficient</li>
+          <li>Vague links (cousins of cousins) = usually not enough</li>
+        </ul>
+        <p style="font-size:13px; color:var(--blue); margin-top:8px;"><strong>Shortcut:</strong> If you can trace A to B in ≤ 3 steps, statement is likely sufficient.</p>
+      </div>
+      <div class="topic-card tc-green">
+        <h4>🎴 Seating/Direction</h4>
+        <ul>
+          <li>Draw the arrangement from each statement</li>
+          <li>In card games: opposite seats = partners</li>
+          <li>Often need both statements to fix all positions</li>
+        </ul>
+        <p style="font-size:13px; color:var(--green); margin-top:8px;"><strong>Tip:</strong> Visual diagram prevents errors in these questions.</p>
+      </div>
+      <div class="topic-card tc-orange">
+        <h4>💬 Coding/Language</h4>
+        <ul>
+          <li>Map words to codes via common words across sentences</li>
+          <li>Isolate code by finding word in only one sentence</li>
+          <li>'13'=stop smoking, '839'=smoking is injurious → 3=smoking, 9=injurious</li>
+        </ul>
+        <p style="font-size:13px; color:var(--orange); margin-top:8px;"><strong>Method:</strong> Cross-reference sentences to eliminate ambiguity.</p>
+      </div>
+      <div class="topic-card tc-red">
+        <h4>✅ Eligibility/Conditions</h4>
+        <ul>
+          <li>List all required conditions first</li>
+          <li>Check if definitive YES or NO can be given</li>
+          <li>Need BOTH conditions met for "Can X do Y?" type questions</li>
+        </ul>
+        <p style="font-size:13px; color:var(--red); margin-top:8px;"><strong>Tip:</strong> Missing one condition = answer likely D or E.</p>
+      </div>
+    </div>
+
+    <h3>Common Traps — Watch Out!</h3>
+    <div class="table-wrap">
+      <table class="table-blue">
+        <thead><tr><th>Trap</th><th>What to Do</th></tr></thead>
+        <tbody>
+          <tr><td>Statement gives a ratio only (no absolute value)</td><td>Usually insufficient — need at least one actual value to anchor the ratio</td></tr>
+          <tr><td>Both statements give same information differently</td><td>Either is sufficient → Answer <strong>C</strong></td></tr>
+          <tr><td>Missing data (no age/year given)</td><td>Answer is <strong>D</strong> — both together still not sufficient</td></tr>
+          <tr><td>Statement uses 'not' — negative info</td><td>Still valid — "He is not a doctor" eliminates options</td></tr>
+          <tr><td>Calculating the actual answer</td><td>STOP — just confirm IF a unique answer can exist</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Practice Questions with Solutions (From PPT)</h3>
+
+    <div class="practice-q">
+      <div class="pq-header"><div class="pq-num">1</div>In which year was Rahul born?</div>
+      <div class="pq-body">
+        <ul>
+          <li>I: Rahul is 25 years younger than his mother.</li>
+          <li>II: Rahul's brother (born 1964) is 35 years younger than his mother.</li>
+        </ul>
+        <p><strong>Logic:</strong> Stmt II: Mother's birth year = 1964 + 35 = 1999. Stmt I: Rahul = 1999 − 25 = 1974. Need BOTH.</p>
+        <span class="answer-tag">Answer: (E) — Both together needed</span>
+      </div>
+    </div>
+
+    <div class="practice-q">
+      <div class="pq-header"><div class="pq-num">2</div>Total weight of 10 poles?</div>
+      <div class="pq-body">
+        <ul>
+          <li>I: 1/4 of weight of each pole = 5 kg → each pole = 20 kg → 10 poles = 200 kg ✓</li>
+          <li>II: 3 poles = 20 kg more than 2 poles → 1 pole = 20 kg → 10 poles = 200 kg ✓</li>
+        </ul>
+        <span class="answer-tag">Answer: (C) — Either statement alone is sufficient</span>
+      </div>
+    </div>
+
+    <div class="practice-q">
+      <div class="pq-header"><div class="pq-num">3</div>How many children does M have?</div>
+      <div class="pq-body">
+        <ul>
+          <li>I: H is the only daughter (no son) of X, wife of M → M has exactly 1 child ✓</li>
+          <li>II: K and J are brothers of M — tells about M's siblings, NOT M's children ✗</li>
+        </ul>
+        <span class="answer-tag">Answer: (A) — Statement I alone is sufficient</span>
+      </div>
+    </div>
+
+    <div class="practice-q">
+      <div class="pq-header"><div class="pq-num">14</div>What is Gagan's age?</div>
+      <div class="pq-body">
+        <ul>
+          <li>I: Gagan = Vimal = Kunal (all same age = x)</li>
+          <li>II: V + K + Anil = 32; Anil = V + K = 2x → 2x + 2x = 32 → x = <strong>8 years</strong></li>
+        </ul>
+        <span class="answer-tag">Answer: (E) — Both statements together needed</span>
+      </div>
+    </div>
+
+    <div class="practice-q">
+      <div class="pq-header"><div class="pq-num">16</div>How much money do Vivek and Suman have together?</div>
+      <div class="pq-body">
+        <ul>
+          <li>I: Suman = Tarun − 20</li>
+          <li>II: Vivek = Tarun + 30</li>
+          <li>Combined: Vivek + Suman = 2T + 10. But T is unknown — cannot determine a unique answer!</li>
+        </ul>
+        <span class="answer-tag" style="background:var(--red)">Answer: (D) — Neither alone nor together is sufficient</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SECTION 2: DECISION MAKING
+       ══════════════════════════════════════════════════════════ -->
+  <section class="section sec-orange fade-in" id="sec-dm">
+    <div class="section-header">
+      <div class="section-icon">⚖️</div>
+      <div class="section-header-text">
+        <div class="section-num">Section 2</div>
+        <h2>Decision Making</h2>
+        <div class="section-desc">Apply eligibility criteria to candidate data and decide the outcome.</div>
+      </div>
+    </div>
+
+    <p><span class="hl hl-orange">What is Decision Making?</span> You are given a set of rules/criteria. For each candidate, apply every rule and decide whether to Select, Reject, Refer, or mark as Data Inadequate. <strong>No assumptions allowed</strong> — judge only on given data.</p>
+
+    <h3>The 5 Answer Choices</h3>
+    <div class="answer-grid">
+      <div class="answer-card"><div class="answer-badge" style="background:var(--green)">1</div><div><div class="ans-label">Select</div><div class="ans-text">Candidate meets ALL required conditions.</div></div></div>
+      <div class="answer-card"><div class="answer-badge" style="background:var(--red)">2</div><div><div class="ans-label">Reject</div><div class="ans-text">Fails one or more mandatory conditions; no exception applies.</div></div></div>
+      <div class="answer-card"><div class="answer-badge" style="background:var(--purple)">3</div><div><div class="ans-label">Refer Chairman/Secretary</div><div class="ans-text">Special exception applies (e.g., experience relaxation).</div></div></div>
+      <div class="answer-card"><div class="answer-badge" style="background:var(--orange)">4</div><div><div class="ans-label">Refer GM / Authority</div><div class="ans-text">Specific exception (e.g., qualification mismatch but higher marks).</div></div></div>
+      <div class="answer-card"><div class="answer-badge" style="background:#555">5</div><div><div class="ans-label">Data Inadequate</div><div class="ans-text">Required information (age, score, etc.) is missing — cannot decide.</div></div></div>
+    </div>
+
+    <h3>The Framework — Apply to Every Question</h3>
+    <div class="steps steps-orange">
+      <div class="step"><p>Write out a numbered checklist of ALL conditions from the problem statement.</p></div>
+      <div class="step"><p>Map each data point from the candidate's profile to the corresponding condition.</p></div>
+      <div class="step"><p>Mark each condition: <strong class="hl-green">PASS ✓</strong> or <strong class="hl-red">FAIL ✗</strong>.</p></div>
+      <div class="step"><p>If ALL pass → <strong>SELECT</strong>. If any fail → check exceptions.</p></div>
+      <div class="step"><p>Exception matches? → <strong>REFER to specified authority</strong>. No match → <strong>REJECT</strong>.</p></div>
+      <div class="step"><p>Any key information missing at all? → <strong>DATA INADEQUATE</strong> (not Reject!).</p></div>
+    </div>
+
+    <div class="box box-orange">
+      <div class="box-title">🚨 Golden Rule for Decision Making</div>
+      <ul>
+        <li>Never assume anything not explicitly stated in the problem</li>
+        <li>If age is not mentioned → <strong>Data Inadequate</strong>, not Reject</li>
+        <li>Age is always calculated <strong>AS ON the given date</strong> — do the arithmetic</li>
+        <li>Experience must be of the <strong>specified type</strong> (Systems Analyst ≠ Programmer)</li>
+        <li>Exception clauses are very specific — match exactly before applying</li>
+        <li>Both OR conditions (CS/MCA OR Electronics) have different % requirements each</li>
+      </ul>
+    </div>
+
+    <h3>Example Set 1 — Computer Professional Recruitment</h3>
+    <div class="table-wrap">
+      <table class="table-orange">
+        <thead><tr><th>#</th><th>Condition / Exception</th></tr></thead>
+        <tbody>
+          <tr><td>Cond 1</td><td>Computer Engineer <strong>OR</strong> MCA with ≥ 65% marks</td></tr>
+          <tr><td>Cond 2</td><td>Selection test score ≥ 50%</td></tr>
+          <tr><td>Cond 3</td><td>Interview score ≥ 40%</td></tr>
+          <tr><td>Cond 4</td><td>Age: 21 to 30 years as on <strong>1.10.2005</strong></td></tr>
+          <tr><td>Exception A</td><td>Electronics Engineer with ≥ 70% marks → <strong>Refer to GM-Recruitment</strong></td></tr>
+          <tr><td>Exception B</td><td>Selection test &lt; 50% BUT ≥ 2 years experience as Systems Analyst → <strong>Refer to Chairman</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="practice-q pq-orange">
+      <div class="pq-header"><div class="pq-num pq-orange" style="background:var(--orange)">Q1</div>Satish Singh</div>
+      <div class="pq-body">
+        <div class="pq-info">MCA 1998 (67%), age 22 at time of degree, interview 52%, selection test 45%. System Analyst since Dec 2002.</div>
+        <ul>
+          <li>Cond 1: MCA 67% ≥ 65% ✓</li>
+          <li>Cond 2: Selection test 45% &lt; 50% ✗ — FAILS</li>
+          <li>Exception B: System Analyst Dec 2002 → Oct 2005 ≈ 2 yr 10 months ≥ 2 years ✓</li>
+          <li>Cond 4: Born 1976, age in 2005 = 29 ✓</li>
+        </ul>
+        <span class="answer-tag answer-tag-orange">Answer: (3) Refer to Chairman</span>
+      </div>
+    </div>
+
+    <div class="practice-q pq-orange">
+      <div class="pq-header"><div class="pq-num" style="background:var(--orange)">Q2</div>Megha Gupta</div>
+      <div class="pq-body">
+        <div class="pq-info">Electronics Engineer, 71%, interview 56%, selection test 56%, age 24 in 2000.</div>
+        <ul>
+          <li>Cond 1: Not CS/MCA → FAILS standard. BUT Electronics with 71% ≥ 70% → Exception A!</li>
+          <li>Cond 2: 56% ≥ 50% ✓ | Cond 3: 56% ≥ 40% ✓</li>
+          <li>Cond 4: Age 24 in 2000 → age in 2005 = 29 ✓</li>
+        </ul>
+        <span class="answer-tag answer-tag-orange">Answer: (4) Refer to GM-Recruitment</span>
+      </div>
+    </div>
+
+    <div class="practice-q pq-orange">
+      <div class="pq-header"><div class="pq-num" style="background:var(--orange)">Q3</div>Sumit</div>
+      <div class="pq-body">
+        <div class="pq-info">Computer Engineer, 68%, age 22 in 2003, selection test 62%, interview 56%.</div>
+        <ul>
+          <li>Cond 1: CS Engineer 68% ≥ 65% ✓</li>
+          <li>Cond 2: 62% ≥ 50% ✓ | Cond 3: 56% ≥ 40% ✓</li>
+          <li>Cond 4: Age 22 in 2003 → age in 2005 = 24 ✓</li>
+        </ul>
+        <span class="answer-tag answer-tag-green">Answer: (1) Select</span>
+      </div>
+    </div>
+
+    <div class="practice-q pq-orange">
+      <div class="pq-header"><div class="pq-num" style="background:var(--orange)">Q7</div>Suniti</div>
+      <div class="pq-body">
+        <div class="pq-info">Computer Engineer, 78%, &gt;60% in both interview and selection test. Age NOT given.</div>
+        <ul>
+          <li>Cond 1, 2, 3: All ✓</li>
+          <li>Cond 4: <strong>Age not mentioned</strong> → Cannot verify age condition!</li>
+        </ul>
+        <span class="answer-tag" style="background:#555">Answer: (5) Data Inadequate</span>
+      </div>
+    </div>
+
+    <h3>Example Set 2 — Scholarship (Education Foundation)</h3>
+    <div class="table-wrap">
+      <table class="table-orange">
+        <thead><tr><th>Condition</th><th>Requirement</th></tr></thead>
+        <tbody>
+          <tr><td>1. Age</td><td>More than 20, less than 25 years <strong>as on 1.4.2010</strong></td></tr>
+          <tr><td>2. Marks</td><td>BSc ≥ 60%, <strong>OR</strong> BA ≥ 50%, <strong>OR</strong> BCom ≥ 55%</td></tr>
+          <tr><td>3. Prizes</td><td>At least one prize in Essay, Debate or Sports</td></tr>
+          <tr><td>4. Income</td><td>Annual family income ≤ Rs. 3,00,000</td></tr>
+          <tr><td>5. Domicile</td><td>Living in India for last 15 years as on 1.4.2010</td></tr>
+          <tr><td>Concession A (Farmer's ward)</td><td>Age relaxation up to 5 years (max age becomes 30)</td></tr>
+          <tr><td>Concession B (SC/ST)</td><td>Marks relaxation up to 5%</td></tr>
+          <tr><td>Refer: Secretary</td><td>Does not satisfy condition 3 (Prizes)</td></tr>
+          <tr><td>Refer: Chairman</td><td>Does not satisfy condition 4 (Income)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="practice-q pq-orange">
+      <div class="pq-header"><div class="pq-num" style="background:var(--orange)">Q11</div>Kewal</div>
+      <div class="pq-body">
+        <div class="pq-info">23 years on 1.1.2012, BCom 52%, father Govt employee (Kolkata since 1992), income Rs.24,600/month, won State Essay Prize.</div>
+        <ul>
+          <li>Age on 1.4.2010: ≈ 21.2 years ✓</li>
+          <li>BCom 52% &lt; 55% ✗ — No SC/ST concession mentioned → <strong>FAILS marks</strong></li>
+        </ul>
+        <span class="answer-tag answer-tag-red">Answer: (v) Not Selected</span>
+      </div>
+    </div>
+
+    <div class="practice-q pq-orange">
+      <div class="pq-header"><div class="pq-num" style="background:var(--orange)">Q12</div>Rudra (Son of Farmer)</div>
+      <div class="pq-body">
+        <div class="pq-info">DOB 4.9.1987, BA 51%, won Weightlifting prize, income Rs.2,49,000, in Tripura 50+ years.</div>
+        <ul>
+          <li>Age 1.4.2010 = 22.5 ✓ | BA 51% ≥ 50% ✓ | Sports prize ✓ | Income ✓ | Domicile ✓</li>
+        </ul>
+        <span class="answer-tag answer-tag-green">Answer: (i) Selected</span>
+      </div>
+    </div>
+
+    <div class="practice-q pq-orange">
+      <div class="pq-header"><div class="pq-num" style="background:var(--orange)">Q14</div>Tania</div>
+      <div class="pq-body">
+        <div class="pq-info">23 years old, BCom 58%, won Debate (1st prize), income Rs.3,75,000, at Shillong 21 years.</div>
+        <ul>
+          <li>Age ✓ | BCom 58% ≥ 55% ✓ | Debate prize ✓ | Domicile 21 yrs ✓</li>
+          <li>Income Rs.3,75,000 > Rs.3,00,000 ✗ → <strong>Fails income condition</strong></li>
+        </ul>
+        <span class="answer-tag answer-tag-orange">Answer: (iv) Refer to Chairman</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SECTION 3: DI CORE FORMULAS
+       ══════════════════════════════════════════════════════════ -->
+  <section class="section sec-purple fade-in" id="sec-core">
+    <div class="section-header">
+      <div class="section-icon">📐</div>
+      <div class="section-header-text">
+        <div class="section-num">Section 3 — Data Interpretation</div>
+        <h2>Core Formulas & Shortcuts</h2>
+        <div class="section-desc">Master these before attempting any DI question set.</div>
+      </div>
+    </div>
+
+    <h3>Percentage Formulas</h3>
+    <div class="formula-grid">
+      <div class="formula-card"><div class="formula-label">Percentage</div><div class="formula-expr">Percentage = (Part / Whole) × 100</div></div>
+      <div class="formula-card"><div class="formula-label">x% of y</div><div class="formula-expr">(x × y) / 100</div></div>
+      <div class="formula-card"><div class="formula-label">% Change</div><div class="formula-expr">[(New − Old) / Old] × 100<br><span style="color:#888">Always use OLD as denominator</span></div></div>
+      <div class="formula-card"><div class="formula-label">A is x% more than B</div><div class="formula-expr">A = B × (1 + x/100)</div></div>
+      <div class="formula-card"><div class="formula-label">A is x% less than B</div><div class="formula-expr">A = B × (1 − x/100)</div></div>
+      <div class="formula-card"><div class="formula-label">What % is A of B?</div><div class="formula-expr">(A / B) × 100</div></div>
+    </div>
+
+    <h3>Profit & Loss (Used in DI)</h3>
+    <div class="table-wrap">
+      <table class="table-purple">
+        <thead><tr><th>Formula</th><th>Expression</th></tr></thead>
+        <tbody>
+          <tr><td>Profit %</td><td><code>[(SP − CP) / CP] × 100</code></td></tr>
+          <tr><td>Loss %</td><td><code>[(CP − SP) / CP] × 100</code></td></tr>
+          <tr><td>SP from CP + Profit%</td><td><code>SP = CP × (1 + P%/100)</code></td></tr>
+          <tr><td>CP from SP + Profit%</td><td><code>CP = SP × 100 / (100 + P%)</code></td></tr>
+          <tr><td>SP from CP + Loss%</td><td><code>SP = CP × (1 − L%/100)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Ratio & Average</h3>
+    <div class="formula-grid">
+      <div class="formula-card"><div class="formula-label">Average</div><div class="formula-expr">Sum of all values / Count<br><span style="color:#888">Sum = Average × Count</span></div></div>
+      <div class="formula-card"><div class="formula-label">Ratio Split</div><div class="formula-expr">If ratio m:n, first part =<br>[m / (m+n)] × Total</div></div>
+      <div class="formula-card"><div class="formula-label">Cross Multiply</div><div class="formula-expr">a:b = c:d → a×d = b×c</div></div>
+      <div class="formula-card"><div class="formula-label">Weighted Average</div><div class="formula-expr">(w1×v1 + w2×v2 + ...) /<br>(w1 + w2 + ...)</div></div>
+    </div>
+
+    <div class="box box-purple">
+      <div class="box-title">⚡ Speed Math Tricks</div>
+      <ul>
+        <li><strong>×5:</strong> Divide by 2, then ×10 → 48×5 = 240</li>
+        <li><strong>×25:</strong> Divide by 4, then ×100 → 36×25 = 900</li>
+        <li><strong>10% of X:</strong> Move decimal left once → 10% of 340 = 34</li>
+        <li><strong>5%:</strong> Half of 10% → 5% of 340 = 17</li>
+        <li><strong>15%:</strong> 10% + 5% → 15% of 340 = 34+17 = 51</li>
+        <li><strong>Approximation:</strong> Use answer choices as guide — if options are far apart, rough calc is enough</li>
+        <li><strong>Large % comparisons:</strong> Subtract and divide — don't calculate both full numbers</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SECTION 4: TABLE GRAPH
+       ══════════════════════════════════════════════════════════ -->
+  <section class="section sec-blue fade-in" id="sec-table">
+    <div class="section-header">
+      <div class="section-icon">📋</div>
+      <div class="section-header-text">
+        <div class="section-num">Section 4 — Data Interpretation</div>
+        <h2>Table Graph</h2>
+        <div class="section-desc">Rows and columns of data — extract, compare and calculate.</div>
+      </div>
+    </div>
+
+    <p>Tables present data as rows (entities) and columns (attributes). Values may be <strong>actual numbers</strong> or <strong>percentages</strong>. Always note the units and whether there are max marks / totals noted in brackets.</p>
+
+    <h3>How to Read a Table — 4-Step Approach</h3>
+    <div class="steps">
+      <div class="step"><p>Read the title and all column/row headers. Note units (%, Rs., thousands, etc.).</p></div>
+      <div class="step"><p>Check if values are actuals or percentages. Note any max marks noted in brackets like (120).</p></div>
+      <div class="step"><p>Before calculating, identify exactly what the question is asking for — actual marks, %, ratio, or rank.</p></div>
+      <div class="step"><p>Calculate only the cells you need — don't compute everything.</p></div>
+    </div>
+
+    <h3>Question Types & Approaches</h3>
+    <div class="table-wrap">
+      <table class="table-blue">
+        <thead><tr><th>Question Type</th><th>Approach</th></tr></thead>
+        <tbody>
+          <tr><td>Average of a row/column</td><td>Sum all values in that row/col ÷ count</td></tr>
+          <tr><td>% of one cell to total</td><td>(Cell value / Total) × 100</td></tr>
+          <tr><td>Overall % for a student</td><td>Σ(actual marks) / Σ(max marks) × 100</td></tr>
+          <tr><td>Best/worst subject</td><td>Calculate total actual marks per column (subject); compare</td></tr>
+          <tr><td>Ratio between two values</td><td>Read values directly, simplify</td></tr>
+          <tr><td>Who scored best overall?</td><td>Calculate actual marks (% × max) per student, sum and compare</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box-blue">
+      <div class="box-title">📌 Key Formula When Table Shows Percentages</div>
+      <ul>
+        <li><strong>Actual marks =</strong> (Given % / 100) × Max marks for that subject</li>
+        <li><strong>Overall % =</strong> (Total actual marks obtained / Total max marks) × 100</li>
+        <li>For average: check if question asks for "marks" (use max) or "percentage" (direct avg of %)</li>
+        <li>For ratio: read actual values, not percentages, unless specified</li>
+      </ul>
+    </div>
+
+    <h3>Solved Examples (From PPT)</h3>
+    <div class="practice-q">
+      <div class="pq-header"><div class="pq-num">Q1</div>Average Physics marks of 7 students</div>
+      <div class="pq-body">
+        <p>Physics max marks = 120. Read each student's Physics %. Calculate: (% × 120 / 100) for each. Sum all 7 values ÷ 7.</p>
+        <span class="answer-tag">Answer: 77.26</span>
+      </div>
+    </div>
+    <div class="practice-q">
+      <div class="pq-header"><div class="pq-num">Q5</div>Overall percentage of Tarun</div>
+      <div class="pq-body">
+        <p>For each subject: Actual = (Tarun's %) × Max marks / 100. Sum all actuals. Divide by sum of all max marks × 100.</p>
+        <span class="answer-tag">Answer: 52.5%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SECTION 5: BAR GRAPH
+       ══════════════════════════════════════════════════════════ -->
+  <section class="section sec-green fade-in" id="sec-bar">
+    <div class="section-header">
+      <div class="section-icon">📊</div>
+      <div class="section-header-text">
+        <div class="section-num">Section 5 — Data Interpretation</div>
+        <h2>Bar Graph</h2>
+        <div class="section-desc">Compare values across categories or over time using vertical/horizontal bars.</div>
+      </div>
+    </div>
+
+    <h3>Types of Bar Graphs</h3>
+    <div class="table-wrap">
+      <table class="table-green">
+        <thead><tr><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Simple Bar Graph</td><td>One bar per category — compare single values across groups</td></tr>
+          <tr><td>Grouped/Double Bar</td><td>Two or more bars per category (e.g., Imports vs Exports per year)</td></tr>
+          <tr><td>Stacked Bar Graph</td><td>Bars stacked — shows both totals and composition</td></tr>
+          <tr><td>Percentage Bar</td><td>Each bar = 100% — sections show proportions</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Question Types & Approaches</h3>
+    <div class="table-wrap">
+      <table class="table-green">
+        <thead><tr><th>Question Type</th><th>Approach</th></tr></thead>
+        <tbody>
+          <tr><td>Average of all bars</td><td>Sum all bar values ÷ number of bars</td></tr>
+          <tr><td>% growth year to year</td><td>[(Current − Previous) / Previous] × 100 — use OLD as denominator</td></tr>
+          <tr><td>In how many years was A &gt; B?</td><td>For each year: check if (A − B)/B × 100 ≥ threshold</td></tr>
+          <tr><td>Ratio of two categories</td><td>Read both values, simplify the ratio</td></tr>
+          <tr><td>X% more/less than Y</td><td>[(X − Y) / Y] × 100</td></tr>
+          <tr><td>Maximum growth year</td><td>Calculate % growth for each year, compare all</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box-green">
+      <div class="box-title">⚡ Bar Graph Speed Tips</div>
+      <ul>
+        <li>For "at least X% more" → check if Bar1 &gt; Bar2 × (1 + X/100)</li>
+        <li>Always use OLD value in the denominator for % change</li>
+        <li>Check if Y-axis starts from 0 — truncated axes exaggerate differences!</li>
+        <li>For average: estimate by pairing high & low values to speed up</li>
+        <li>For "best growth year": scan for the sharpest upward jump visually first, then confirm</li>
+      </ul>
+    </div>
+
+    <h3>Solved Examples (From PPT)</h3>
+    <div class="practice-q pq-green">
+      <div class="pq-header"><div class="pq-num" style="background:var(--green)">Q1</div>In how many years were exports ≥ 10% more than imports?</div>
+      <div class="pq-body">
+        <p>For each year: Check if (Exports − Imports) / Imports × 100 ≥ 10%</p>
+        <p>Count years where this holds. <span class="answer-tag answer-tag-green" style="display:inline">Answer: 2 years</span></p>
+      </div>
+    </div>
+    <div class="practice-q pq-green">
+      <div class="pq-header"><div class="pq-num" style="background:var(--green)">Q2</div>Average exports for the period</div>
+      <div class="pq-body">
+        <p>Sum all yearly export values ÷ number of years.</p>
+        <span class="answer-tag answer-tag-green">Answer: 138 (in '000 crores)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SECTION 6: LINE GRAPH
+       ══════════════════════════════════════════════════════════ -->
+  <section class="section sec-purple fade-in" id="sec-line">
+    <div class="section-header">
+      <div class="section-icon">📈</div>
+      <div class="section-header-text">
+        <div class="section-num">Section 6 — Data Interpretation</div>
+        <h2>Line Graph</h2>
+        <div class="section-desc">Track trends over time. Multiple lines = multiple series to compare.</div>
+      </div>
+    </div>
+
+    <h3>Question Types & Approaches</h3>
+    <div class="table-wrap">
+      <table class="table-purple">
+        <thead><tr><th>Question Type</th><th>Approach</th></tr></thead>
+        <tbody>
+          <tr><td>Average across years</td><td>Sum of values for all years ÷ number of years</td></tr>
+          <tr><td>Year with highest/lowest</td><td>Identify peak/trough on the line visually, confirm value</td></tr>
+          <tr><td>% increase/decrease</td><td>[(Y2 − Y1) / Y1] × 100</td></tr>
+          <tr><td>Difference between two lines</td><td>Read both line values at that year, subtract</td></tr>
+          <tr><td>Ratio at two points</td><td>Read values directly, express as ratio</td></tr>
+          <tr><td>Cumulative strength</td><td>Each year: Previous + Joined − Left (carry forward)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box-purple">
+      <div class="box-title">⚡ Line Graph Special Tips</div>
+      <ul>
+        <li>Always check the Y-axis scale — misreading by 100 vs 1000 is a common error</li>
+        <li>For "school strength" type: carry forward cumulative total year by year from initial value</li>
+        <li>When two lines cross: values are approximately equal at that point</li>
+        <li>Trend words: "increasing" = line going up; "decreasing" = going down; "fluctuating" = up-down-up</li>
+        <li>For multiple companies: sum their values at the required year before averaging</li>
+      </ul>
+    </div>
+
+    <h3>Solved Examples (From PPT)</h3>
+    <div class="practice-q">
+      <div class="pq-header"><div class="pq-num">Q1</div>Average profit by 3 companies in 2008</div>
+      <div class="pq-body">
+        <p>Read Company A, B, C values for year 2008. Sum ÷ 3.</p>
+        <span class="answer-tag">Answer: Rs. 350 crore</span>
+      </div>
+    </div>
+    <div class="practice-q">
+      <div class="pq-header"><div class="pq-num">Q4</div>% increase in Company A profit 2006→2007</div>
+      <div class="pq-body">
+        <p>[(2007 value − 2006 value) / 2006 value] × 100</p>
+        <span class="answer-tag">Answer: ~36%</span>
+      </div>
+    </div>
+    <div class="practice-q">
+      <div class="pq-header"><div class="pq-num">Q (School)</div>School strength from 1995</div>
+      <div class="pq-body">
+        <p>Initial strength 1995 = 3000. For each year: Strength = Previous year strength + Students joined − Students left. Build this table year by year.</p>
+        <ul>
+          <li>1996: 3000 + joined − left = new total</li>
+          <li>1997: previous total + joined − left … and so on</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SECTION 7: MIXED GRAPH
+       ══════════════════════════════════════════════════════════ -->
+  <section class="section sec-orange fade-in" id="sec-mix">
+    <div class="section-header">
+      <div class="section-icon">🔀</div>
+      <div class="section-header-text">
+        <div class="section-num">Section 7 — Data Interpretation</div>
+        <h2>Mixed Graph</h2>
+        <div class="section-desc">Combines 2+ graph types. Most complex DI type — requires cross-referencing.</div>
+      </div>
+    </div>
+
+    <p>A mixed graph set combines two or more graph types (e.g., Bar + Table, Pie + Line, Bar + Pie). You <strong>must</strong> use data from both graphs to answer most questions. Never try to answer from just one.</p>
+
+    <h3>Common Combinations</h3>
+    <div class="table-wrap">
+      <table class="table-orange">
+        <thead><tr><th>Combination</th><th>How to Use It</th></tr></thead>
+        <tbody>
+          <tr><td>Bar (total) + Table (pass %)</td><td>Passed = Total appeared × Pass% / 100; Failed = Appeared − Passed</td></tr>
+          <tr><td>Pie (% distribution) + Table (ratio)</td><td>Actual = Total × pie% / 100; then split using ratio from table</td></tr>
+          <tr><td>Pie + Line (% boys/girls)</td><td>Boys passed = Total passed × boys% / 100; Girls = Total − Boys</td></tr>
+          <tr><td>Bar + Line (2 variables)</td><td>Read both at each category; use both for ratio or combined questions</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Step-by-Step Strategy</h3>
+    <div class="steps steps-orange">
+      <div class="step"><p>Read ALL graphs before attempting any question. Label what each graph gives you.</p></div>
+      <div class="step"><p>Identify which graph gives totals and which gives percentages or ratios.</p></div>
+      <div class="step"><p>For pie charts: always calculate actual number first = Total × (sector%) / 100</p></div>
+      <div class="step"><p>Build a mini-table mentally (or on paper) combining data from both graphs.</p></div>
+      <div class="step"><p>Then answer each question using the combined data.</p></div>
+    </div>
+
+    <div class="box box-orange">
+      <div class="box-title">⚡ Mixed Graph Key Rules</div>
+      <ul>
+        <li>Label your data before solving: "Graph 1 gives total appeared; Graph 2 gives pass %"</li>
+        <li>Most questions need data from BOTH — never try one graph alone</li>
+        <li>For pie + ratio: Actual in category = (Total × pie%) / 100, then split by ratio</li>
+        <li>For bar + line: usually one shows quantity, the other shows rate/percentage</li>
+      </ul>
+    </div>
+
+    <h3>Solved Example (Bar + Table from PPT)</h3>
+    <div class="practice-q pq-orange">
+      <div class="pq-header"><div class="pq-num" style="background:var(--orange)">Q1</div>Girls who failed in year 2007</div>
+      <div class="pq-body">
+        <ul>
+          <li>From bar graph: % girls appeared in 2007 = 40% (example)</li>
+          <li>From line graph: Total appeared 2007 = 800 → Girls appeared = 800 × 40% = 320</li>
+          <li>From table: Total passed = 500; Girls' % of passed = 55% → Girls passed = 500 × 55% = 275</li>
+          <li>Girls failed = 320 − 275 = <strong>45</strong></li>
+        </ul>
+        <p style="font-size:13px;color:var(--ink-light)">Formula: Girls failed = Girls appeared − Girls passed (always cross-reference both graphs)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SECTION 8: MISSING VALUE GRAPH
+       ══════════════════════════════════════════════════════════ -->
+  <section class="section sec-red fade-in" id="sec-missing">
+    <div class="section-header">
+      <div class="section-icon">❓</div>
+      <div class="section-header-text">
+        <div class="section-num">Section 8 — Data Interpretation</div>
+        <h2>Missing Value Graph</h2>
+        <div class="section-desc">Tables with blank cells. Each question provides extra data to calculate the missing value.</div>
+      </div>
+    </div>
+
+    <p>The table has some values shown as "—". Each individual question provides extra conditions to help you calculate that specific missing value. <strong>The conditions change per question</strong> — reread them each time.</p>
+
+    <h3>Approach</h3>
+    <div class="steps steps-red">
+      <div class="step"><p>Fill in all values you can directly see from the table.</p></div>
+      <div class="step"><p>Read the question — it provides extra info (profit%, time period, ratio) to find the missing value.</p></div>
+      <div class="step"><p>Use relationships: Total = sum of parts; or SP = CP × (1 + P%/100).</p></div>
+      <div class="step"><p>Find Total first if possible — then missing part = Total − sum of known parts.</p></div>
+    </div>
+
+    <h3>Common Table Types & What to Watch For</h3>
+    <div class="table-wrap">
+      <table class="table-red">
+        <thead><tr><th>Table Type</th><th>Key Relationships</th></tr></thead>
+        <tbody>
+          <tr><td>Products (CP, transport, packaging, SP, profit)</td><td>SP = CP + transport + packaging + profit; Profit% = (SP−CP)/CP × 100</td></tr>
+          <tr><td>Employees / Category (Science, Commerce, Arts)</td><td>Total = S + C + A; use given ratio/% to find missing category</td></tr>
+          <tr><td>Investment / Profit (companies, countries)</td><td>Profit = Principal × Rate × Time; use given years in question</td></tr>
+          <tr><td>Gadgets (CP, SP, profit%)</td><td>SP = CP × (1 + P%/100); or find CP from SP: CP = SP × 100/(100+P%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box-red">
+      <div class="box-title">🔑 Core Formulas for Missing Value</div>
+      <ul>
+        <li><code>SP = CP × (1 + Profit%/100)</code></li>
+        <li><code>CP = SP × 100 / (100 + Profit%)</code></li>
+        <li><code>Missing part = Total − sum of all known parts</code></li>
+        <li><code>Ratio condition: if A:B = m:n and A known → B = A × n/m</code></li>
+        <li><code>Investment profit = Principal × Rate × Time / 100</code></li>
+      </ul>
+    </div>
+
+    <h3>Solved Examples (From PPT)</h3>
+    <div class="practice-q">
+      <div class="pq-header"><div class="pq-num" style="background:var(--red)">Q1</div>Cost of Packaging of Ghee (profit = 10%)</div>
+      <div class="pq-body">
+        <ul>
+          <li>CP of Ghee is given in table</li>
+          <li>SP = CP × 1.10 (10% profit)</li>
+          <li>Packaging = SP − CP − transport cost (transport given)</li>
+        </ul>
+        <span class="answer-tag answer-tag-red">Answer: Rs. 21.09</span>
+      </div>
+    </div>
+    <div class="practice-q">
+      <div class="pq-header"><div class="pq-num" style="background:var(--red)">Q7</div>Total employees in Company Q (avg Arts+Commerce = 312)</div>
+      <div class="pq-body">
+        <ul>
+          <li>Arts + Commerce = 312 × 2 = 624</li>
+          <li>Science from table (given as % of total)</li>
+          <li>Total = Science + 624 (solve using given % of Science)</li>
+        </ul>
+        <span class="answer-tag answer-tag-red">Answer: 1080</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SECTION 9: NON-VERBAL REASONING
+       ══════════════════════════════════════════════════════════ -->
+  <section class="section fade-in" id="sec-nvr" style="background:var(--paper-dark)">
+    <div class="section-header" style="border-color:#555">
+      <div class="section-icon" style="background:#eee; color:#555;">🧩</div>
+      <div class="section-header-text">
+        <div class="section-num">Section 9</div>
+        <h2 style="color:#333">Non-Verbal Reasoning</h2>
+        <div class="section-desc">Pattern recognition, figure sequences, and classification.</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead style="background:#333"><tr><th>Type</th><th>What to Look For</th></tr></thead>
+        <tbody>
+          <tr><td>Series Completion</td><td>Find the rule: rotation, reflection, addition of sides, shading pattern</td></tr>
+          <tr><td>Figure Analogy</td><td>Same relationship between pairs: A:B :: C:?</td></tr>
+          <tr><td>Odd One Out</td><td>Find which figure doesn't follow the common rule</td></tr>
+          <tr><td>Mirror Images</td><td>Flip horizontally — left↔right; vertical axis is mirror</td></tr>
+          <tr><td>Water Images</td><td>Flip vertically — top↔bottom; horizontal axis is water surface</td></tr>
+          <tr><td>Embedded Figures</td><td>Find which complex option contains the simple figure hidden inside</td></tr>
+          <tr><td>Figure Matrix</td><td>Rows and columns follow a rule — find the missing piece</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box-gold" style="margin-top:20px">
+      <div class="box-title">Quick Rules</div>
+      <ul>
+        <li>Rotation: CW = right-turning; 90°, 180°, 270° are common steps</li>
+        <li>Mirror image: all horizontal positions flip; vertical positions unchanged</li>
+        <li>Series of shapes: count sides +1, or alternating dark/light, or fixed-angle rotation</li>
+        <li>In figure matrices: apply the same rule across ALL rows AND ALL columns</li>
+        <li>Embedded figures: mentally overlay the simple figure on each complex option</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SECTION 10: EXAM STRATEGY
+       ══════════════════════════════════════════════════════════ -->
+  <section class="section sec-green fade-in" id="sec-strategy">
+    <div class="section-header">
+      <div class="section-icon">⏱️</div>
+      <div class="section-header-text">
+        <div class="section-num">Section 10</div>
+        <h2>Exam Strategy & Last-Hour Revision</h2>
+        <div class="section-desc">Time allocation, top shortcuts, and mistakes to avoid.</div>
+      </div>
+    </div>
+
+    <h3>Time Budget Per Topic</h3>
+    <div class="table-wrap">
+      <table class="table-green">
+        <thead><tr><th>Topic</th><th>Suggested Time</th></tr></thead>
+        <tbody>
+          <tr><td>Data Sufficiency (per question)</td><td>45–60 seconds</td></tr>
+          <tr><td>Decision Making (per question)</td><td>60–90 seconds</td></tr>
+          <tr><td>DI Table Graph (5 questions)</td><td>4–5 minutes total</td></tr>
+          <tr><td>DI Bar Graph (5 questions)</td><td>4–5 minutes total</td></tr>
+          <tr><td>DI Line Graph (5 questions)</td><td>4–5 minutes total</td></tr>
+          <tr><td>DI Mixed Graph (5 questions)</td><td>6–7 minutes (more complex)</td></tr>
+          <tr><td>DI Missing Value (5 questions)</td><td>5–6 minutes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Top Shortcuts — Final Revision</h3>
+    <div class="box box-blue">
+      <div class="box-title">Data Sufficiency</div>
+      <ul>
+        <li>Test each statement independently first</li>
+        <li>Age difference alone = insufficient. Need an anchor value (actual age/birth year)</li>
+        <li>Coding: isolate unique code by finding word in fewest sentences</li>
+        <li>Ranking: build the chain; check if unique extreme position can be found</li>
+        <li>Remember: C = either alone works | E = need both together | D = both fail</li>
+      </ul>
+    </div>
+    <div class="box box-orange">
+      <div class="box-title">Decision Making</div>
+      <ul>
+        <li>Make a numbered checklist of conditions immediately — tick or cross each</li>
+        <li>Experience must be of the CORRECT type (System Analyst ≠ Programmer)</li>
+        <li>Age is always calculated AS ON the specified date — do the math explicitly</li>
+        <li>Missing data → Data Inadequate (never assume it's Reject)</li>
+        <li>Exception clauses are very specific — match exactly before applying</li>
+      </ul>
+    </div>
+    <div class="box box-purple">
+      <div class="box-title">DI Calculation Shortcuts</div>
+      <ul>
+        <li>% change: (new−old)/old × 100 — ALWAYS old in denominator</li>
+        <li>Average: sum ÷ count — for large sets, pair high & low values to estimate fast</li>
+        <li>Ratio to actual: multiply ratio part by (total / sum of ratio numbers)</li>
+        <li>Pie charts: actual = (sector%) / 100 × Total</li>
+        <li>Profit/Loss % is ALWAYS calculated on Cost Price</li>
+      </ul>
+    </div>
+
+    <h3>Common Mistakes to Avoid</h3>
+    <ul class="bullet-list bullet-red">
+      <li>In Data Sufficiency: Don't actually SOLVE the problem — just check IF it's solvable</li>
+      <li>In Decision Making: Don't assume missing data is automatically rejection</li>
+      <li>In DI: Don't confuse actual values with percentages — check units in table title</li>
+      <li>In Line/Bar: Always check if Y-axis starts from 0 (truncated axes exaggerate differences)</li>
+      <li>In Mixed DI: Always cross-reference — never use only one graph</li>
+      <li>In Missing DI: Each question gives NEW data — re-read conditions for every question</li>
+    </ul>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SECTION 11: ANSWER KEY
+       ══════════════════════════════════════════════════════════ -->
+  <section class="section sec-green fade-in" id="sec-answers">
+    <div class="section-header">
+      <div class="section-icon">✅</div>
+      <div class="section-header-text">
+        <div class="section-num">Section 11</div>
+        <h2>Answer Key from PPT Practice Questions</h2>
+        <div class="section-desc">Quick reference for all solved examples in these notes.</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="ak-table">
+        <thead><tr><th>Question</th><th>Answer</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td>DS Q1 (Rahul's birth year)</td><td class="ak-refer">E</td><td>Both statements together needed</td></tr>
+          <tr><td>DS Q2 (10 poles weight)</td><td class="ak-pass">C</td><td>Either statement alone sufficient</td></tr>
+          <tr><td>DS Q3 (M's children)</td><td class="ak-pass">A</td><td>Statement I alone sufficient</td></tr>
+          <tr><td>DS Q4 (Total sale)</td><td class="ak-refer">E</td><td>Both needed: units + "only product"</td></tr>
+          <tr><td>DS Q5 (Last Sunday March)</td><td class="ak-pass">C</td><td>Either alone determines the date</td></tr>
+          <tr><td>DS Q14 (Gagan's age)</td><td class="ak-refer">E</td><td>Both needed to get x = 8 years</td></tr>
+          <tr><td>DS Q16 (Vivek+Suman total)</td><td class="ak-fail">D</td><td>Tarun's amount unknown — neither works</td></tr>
+          <tr><td>DM Q1 (Satish Singh)</td><td class="ak-refer">3 — Chairman</td><td>System Analyst 2+ years → Exception B</td></tr>
+          <tr><td>DM Q2 (Megha Gupta)</td><td class="ak-refer">4 — GM</td><td>Electronics Engineer 71% → Exception A</td></tr>
+          <tr><td>DM Q3 (Sumit)</td><td class="ak-pass">1 — Select</td><td>All 4 conditions met</td></tr>
+          <tr><td>DM Q7 (Suniti)</td><td class="ak-fail">5 — Data Inadequate</td><td>Age not given</td></tr>
+          <tr><td>DM Q8 (Sumona)</td><td class="ak-pass">1 — Select</td><td>MCA, all conditions met</td></tr>
+          <tr><td>Scholarship Q12 (Rudra)</td><td class="ak-pass">i — Selected</td><td>All scholarship criteria met</td></tr>
+          <tr><td>Scholarship Q14 (Tania)</td><td class="ak-refer">iv — Chairman</td><td>Income Rs.3.75L exceeds limit</td></tr>
+          <tr><td>Scholarship Q17 (Hardik)</td><td class="ak-pass">ii — With Concession</td><td>SC/ST marks relaxation applies</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <span class="good-luck">All the best for your exam!</span>
+    <p>Stay calm · Read carefully · Apply the framework · You've got this 🎯</p>
+    <p style="margin-top:8px; font-size:11px;">Data Interpretation · Data Sufficiency · Decision Making · Non-Verbal Reasoning</p>
+  </footer>
+
+</main>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Active nav link highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const updateNav = () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  };
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+</script>
+</body>
+</html>

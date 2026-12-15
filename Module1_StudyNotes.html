@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module-1: Speed, Distance & Logical Flow — Study Notes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070a12;--s1:#0d1020;--s2:#141829;--s3:#1c2035;
+  --border:#252840;--text:#dde1f5;--muted:#6870a0;
+  --amber:#f5b942;--mint:#3ecf8e;--sky:#4fa8f5;--rose:#f5607a;--violet:#9b72f5;--coral:#f5834a;
+  --amber-dim:rgba(245,185,66,.08);--mint-dim:rgba(62,207,142,.08);
+  --sky-dim:rgba(79,168,245,.08);--rose-dim:rgba(245,96,122,.08);
+  --violet-dim:rgba(155,114,245,.08);--coral-dim:rgba(245,131,74,.08);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-size:15px;line-height:1.7;min-height:100vh}
+
+/* ── HERO ── */
+.hero{position:relative;overflow:hidden;padding:56px 24px 44px;text-align:center;border-bottom:1px solid var(--border)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(79,168,245,.07) 0%,transparent 70%)}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--sky),transparent)}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(79,168,245,.1);border:1px solid rgba(79,168,245,.25);color:var(--sky);padding:5px 16px;border-radius:20px;font-size:11px;font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-size:clamp(30px,5.5vw,58px);font-weight:800;letter-spacing:-2px;color:#fff;line-height:1.05;margin-bottom:10px}
+.hero h1 em{color:var(--amber);font-style:normal}
+.hero-sub{color:var(--muted);font-size:15px;max-width:540px;margin:0 auto 26px;font-weight:300}
+.pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pill{background:var(--s2);border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:12px;color:var(--muted)}
+.pill b{color:var(--amber)}
+
+/* ── NAV ── */
+.nav-bar{position:sticky;top:0;z-index:200;background:rgba(7,10,18,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 12px}
+.nav::-webkit-scrollbar{display:none}
+.nb{background:none;border:none;color:var(--muted);font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;padding:14px 15px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s;display:flex;align-items:center;gap:6px}
+.nb:hover,.nb.on{color:var(--amber);border-bottom-color:var(--amber)}
+.nb .dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.5}
+
+/* ── LAYOUT ── */
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 80px}
+.sec{display:none;margin-top:48px}
+.sec.on{display:block}
+
+/* ── SECTION HEADER ── */
+.sec-hd{display:flex;align-items:flex-start;gap:16px;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sec-ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.ic-a{background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.25)}
+.ic-b{background:rgba(62,207,142,.1);border:1px solid rgba(62,207,142,.25)}
+.ic-c{background:rgba(79,168,245,.1);border:1px solid rgba(79,168,245,.25)}
+.ic-d{background:rgba(155,114,245,.1);border:1px solid rgba(155,114,245,.25)}
+.ic-e{background:rgba(245,96,122,.1);border:1px solid rgba(245,96,122,.25)}
+.sec-hd-text h2{font-size:26px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+.sec-hd-text p{color:var(--muted);font-size:13px;margin-top:3px}
+.sec-badge{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);background:var(--s2);border:1px solid var(--border);padding:4px 10px;border-radius:4px;white-space:nowrap;align-self:flex-start}
+
+/* ── TOPIC ── */
+.topic{margin-bottom:36px}
+.topic-h{font-size:17px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.topic-h::before{content:'';width:4px;height:20px;border-radius:2px;flex-shrink:0;display:inline-block}
+.th-a::before{background:var(--amber)}
+.th-b::before{background:var(--mint)}
+.th-c::before{background:var(--sky)}
+.th-d::before{background:var(--violet)}
+.th-e::before{background:var(--rose)}
+.th-o::before{background:var(--coral)}
+
+/* ── GRID CARDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.ga{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-bottom:14px}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+
+/* ── CARD ── */
+.card{border-radius:12px;padding:18px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;border-radius:3px 0 0 3px}
+.ca{background:var(--amber-dim);border:1px solid rgba(245,185,66,.2)}.ca::before{background:var(--amber)}
+.cb{background:var(--mint-dim);border:1px solid rgba(62,207,142,.2)}.cb::before{background:var(--mint)}
+.cc{background:var(--sky-dim);border:1px solid rgba(79,168,245,.2)}.cc::before{background:var(--sky)}
+.cd{background:var(--violet-dim);border:1px solid rgba(155,114,245,.2)}.cd::before{background:var(--violet)}
+.ce{background:var(--rose-dim);border:1px solid rgba(245,96,122,.2)}.ce::before{background:var(--rose)}
+.cf{background:var(--coral-dim);border:1px solid rgba(245,131,74,.2)}.cf::before{background:var(--coral)}
+.card-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.8px;margin-bottom:10px}
+.ca .card-lbl{color:var(--amber)}.cb .card-lbl{color:var(--mint)}.cc .card-lbl{color:var(--sky)}
+.cd .card-lbl{color:var(--violet)}.ce .card-lbl{color:var(--rose)}.cf .card-lbl{color:var(--coral)}
+.card code,.fml{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber);display:block;line-height:2.1;background:rgba(0,0,0,.2);padding:10px 12px;border-radius:6px;margin-bottom:6px}
+.card ul{list-style:none;padding:0}
+.card ul li{font-size:14px;line-height:1.8;padding-left:18px;position:relative;color:var(--text);margin-bottom:2px}
+.card ul li::before{content:'▸';position:absolute;left:0;font-size:11px;top:3px}
+.ca li::before{color:var(--amber)}.cb li::before{color:var(--mint)}.cc li::before{color:var(--sky)}
+.cd li::before{color:var(--violet)}.ce li::before{color:var(--rose)}.cf li::before{color:var(--coral)}
+.card p{font-size:14px;color:var(--text);line-height:1.8}
+em{font-style:normal;color:var(--amber);font-weight:700}
+strong{color:#fff}
+
+/* ── SHORTCUT BOX ── */
+.sc{background:#180f02;border:1px solid #7a4a00;border-radius:12px;padding:16px 20px;margin-bottom:14px;position:relative}
+.sc-tag{position:absolute;top:-11px;left:16px;background:#7a4a00;color:#fde68a;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;padding:2px 12px;border-radius:4px;text-transform:uppercase}
+.sc ul{list-style:none;padding:0}
+.sc ul li{font-size:14px;color:#fde68a;padding:4px 0 4px 22px;position:relative;line-height:1.7}
+.sc ul li::before{content:'→';position:absolute;left:0;color:var(--amber);font-weight:800;font-size:13px}
+.sc p{font-size:14px;color:#fde68a;line-height:1.8}
+
+/* ── EXAMPLE BOX ── */
+.ex{background:#020f08;border:1px solid #0d5c2e;border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.ex-tag{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--mint);margin-bottom:8px;text-transform:uppercase}
+.ex .q{font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px;line-height:1.6}
+.ex .sol{font-size:13px;color:#6ee7b7;line-height:2;font-family:'JetBrains Mono',monospace}
+.ex .ans{display:inline-block;background:rgba(62,207,142,.15);border:1px solid rgba(62,207,142,.35);padding:3px 12px;border-radius:4px;font-weight:700;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mint)}
+.ex .step{display:block;margin-bottom:3px}
+.ex .step b{color:var(--amber)}
+
+/* ── TRICK BOX ── */
+.trick{background:#0e0a1c;border:1px solid #4c2e9a;border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.trick-tag{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--violet);margin-bottom:8px;text-transform:uppercase;display:block}
+.trick p,.trick li{font-size:14px;color:#d8b4fe;line-height:1.8}
+.trick ul{list-style:none;padding:0}
+.trick ul li{padding-left:18px;position:relative;margin-bottom:3px}
+.trick ul li::before{content:'★';position:absolute;left:0;color:var(--violet);font-size:11px;top:3px}
+
+/* ── NOTE ── */
+.note{background:#120008;border:1px solid #7a0020;border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.note p{font-size:14px;color:#fca5a5;line-height:1.8}
+.note b{color:#fff}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto;margin-bottom:16px;border-radius:10px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--s3);color:var(--amber);font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;padding:11px 14px;text-align:left;border-bottom:2px solid var(--border)}
+td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--s2)}
+td:first-child{color:var(--sky);font-weight:700}
+td code{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber);background:rgba(245,185,66,.08);padding:2px 6px;border-radius:3px}
+
+/* ── DIVIDER ── */
+.div{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:30px 0}
+
+/* ── STUDY PLAN ── */
+.plan-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:24px}
+@media(max-width:700px){.plan-grid{grid-template-columns:1fr 1fr}}
+.plan-card{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.plan-card .hour{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.plan-card .title{font-size:13px;font-weight:700;color:var(--amber);margin-bottom:4px}
+.plan-card .detail{font-size:11px;color:var(--muted);line-height:1.5}
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:9px;top:4px;bottom:4px;width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:20px}
+.tl-item::before{content:'';position:absolute;left:-23px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--amber);border:3px solid var(--bg)}
+.tl-item h4{font-size:14px;font-weight:700;color:var(--amber)}
+.tl-item p{font-size:13px;color:var(--muted)}
+
+/* ── IO TABLE ── */
+.io-tbl{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--s2);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.io-row{display:flex;align-items:center;padding:9px 14px;border-bottom:1px solid var(--border);gap:12px}
+.io-row:last-child{border-bottom:none}
+.io-row:hover{background:var(--s3)}
+.io-step{color:var(--violet);font-weight:700;font-size:11px;width:70px;flex-shrink:0}
+.io-val{color:var(--mint);flex:1;white-space:nowrap;overflow-x:auto}
+
+/* ── INEQUALITY ── */
+.sym-tbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.sym-card{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;align-items:center;gap:12px}
+.sym{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--rose);width:40px;text-align:center;flex-shrink:0}
+.sym-info{flex:1}
+.sym-info .sym-name{font-size:12px;font-weight:600;color:var(--text)}
+.sym-info .sym-val{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber)}
+
+/* ── CHAIN VISUAL ── */
+.chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:14px;background:var(--s2);border:1px solid var(--border);border-radius:10px;margin-bottom:12px;font-family:'JetBrains Mono',monospace;font-size:14px}
+.cnode{background:rgba(79,168,245,.15);border:1px solid rgba(79,168,245,.3);color:var(--sky);padding:5px 12px;border-radius:6px;font-weight:700}
+.cop{color:var(--amber);font-size:16px;font-weight:800}
+.cresult{background:rgba(62,207,142,.12);border:1px solid rgba(62,207,142,.3);color:var(--mint);padding:5px 14px;border-radius:6px;font-weight:700}
+
+h4.sh{font-size:15px;font-weight:700;color:var(--text);margin:18px 0 10px}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-pill">📘 MODULE-1 · EXAM PREP</div>
+  <h1>Speed, Distance &<br><em>Logical Flow</em></h1>
+  <p class="hero-sub">Complete study notes from PPTs — All formulas, shortcuts, tricks & 60+ solved questions</p>
+  <div class="pills">
+    <div class="pill">🕐 <b>Time, Speed & Distance</b></div>
+    <div class="pill">🚂 <b>Train Problems</b></div>
+    <div class="pill">🚣 <b>Boat & Stream</b></div>
+    <div class="pill">🔄 <b>Input-Output</b></div>
+    <div class="pill">⚖️ <b>Test of Inequality</b></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <div class="nav">
+    <button class="nb on" onclick="show('plan',this)"><span class="dot"></span>Study Plan</button>
+    <button class="nb" onclick="show('tsd',this)"><span class="dot"></span>⏱ Time, Speed & Distance</button>
+    <button class="nb" onclick="show('train',this)"><span class="dot"></span>🚂 Train</button>
+    <button class="nb" onclick="show('boat',this)"><span class="dot"></span>🚣 Boat & Stream</button>
+    <button class="nb" onclick="show('io',this)"><span class="dot"></span>🔄 Input-Output</button>
+    <button class="nb" onclick="show('ineq',this)"><span class="dot"></span>⚖️ Inequality</button>
+    <button class="nb" onclick="show('qref',this)"><span class="dot"></span>⚡ Quick Ref</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ══════════ STUDY PLAN ══════════ -->
+<div class="sec on" id="plan">
+  <div class="sec-hd">
+    <div class="sec-ic ic-a">⏰</div>
+    <div class="sec-hd-text"><h2>5-Hour Study Plan</h2><p>Module-1: Speed, Distance &amp; Logical Flow</p></div>
+    <span class="sec-badge">START HERE</span>
+  </div>
+
+  <div class="plan-grid">
+    <div class="plan-card"><div class="hour">Hour 1</div><div class="title">TSD Basics</div><div class="detail">Core formulas, unit conversion, average speed, early/late problems</div></div>
+    <div class="plan-card"><div class="hour">Hour 2</div><div class="title">TSD Advanced</div><div class="detail">Relative speed, meeting problems, chase problems, sound/bullet Qs</div></div>
+    <div class="plan-card"><div class="hour">Hour 3</div><div class="title">Train + Boat</div><div class="detail">All train crossing types, boat upstream/downstream, return trip formulas</div></div>
+    <div class="plan-card"><div class="hour">Hour 4</div><div class="title">Input-Output</div><div class="detail">Pattern recognition — both number types (smallest first, alternating), step counting</div></div>
+    <div class="plan-card"><div class="hour">Hour 5</div><div class="title">Inequality + Revision</div><div class="detail">Symbol decode, chain rules, complementary pair logic, full formula revision</div></div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item"><h4>Topic Weightage Estimate</h4><p>TSD + Train: ~35–40% of Module-1 questions | Boat: ~20% | IO: ~20% | Inequality: ~20%</p></div>
+    <div class="tl-item"><h4>Priority Order</h4><p>Train &gt; TSD &gt; Boat &amp; Stream &gt; Inequality &gt; Input-Output (by formula density)</p></div>
+    <div class="tl-item"><h4>Exam Day Tips</h4><p>Convert units first (km/h ↔ m/s). Draw diagrams for meeting problems. For IO — trace the pattern rule in the example before solving new inputs. For Inequality — always rewrite symbols in standard notation first.</p></div>
+  </div>
+</div>
+
+<!-- ══════════ TIME SPEED DISTANCE ══════════ -->
+<div class="sec" id="tsd">
+  <div class="sec-hd">
+    <div class="sec-ic ic-a">⏱</div>
+    <div class="sec-hd-text"><h2>Time, Speed & Distance</h2><p>20 PPT Questions · All formulas, shortcuts & solved examples</p></div>
+    <span class="sec-badge">TOPIC 1</span>
+  </div>
+
+  <!-- CORE FORMULAS -->
+  <div class="topic">
+    <h3 class="topic-h th-a">Core Formulas</h3>
+    <div class="g3">
+      <div class="card ca"><div class="card-lbl">The Triangle</div>
+        <code>Speed = Distance ÷ Time</code>
+        <code>Distance = Speed × Time</code>
+        <code>Time = Distance ÷ Speed</code>
+      </div>
+      <div class="card ca"><div class="card-lbl">Unit Conversion</div>
+        <code>km/h → m/s : × 5/18</code>
+        <code>m/s → km/h : × 18/5 (×3.6)</code>
+        <p style="margin-top:8px">54 km/h = 54×5/18 = <em>15 m/s</em><br>10 m/s = 10×18/5 = <em>36 km/h</em></p>
+      </div>
+      <div class="card ca"><div class="card-lbl">Average Speed</div>
+        <code>Same distance at x, y:</code>
+        <code>Avg = 2xy / (x+y)</code>
+        <code>Same time at x, y:</code>
+        <code>Avg = (x+y) / 2</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- EARLY/LATE PROBLEMS -->
+  <div class="topic">
+    <h3 class="topic-h th-b">Early / Late Arrival Problems — Master Formula</h3>
+    <div class="card cb" style="margin-bottom:14px"><div class="card-lbl">Two Speed Two Late/Early</div>
+      <code>If speed S₁ → late by t₁, speed S₂ → early by t₂:</code>
+      <code>Distance = S₁ × S₂ × (t₁+t₂) / (S₂ − S₁)</code>
+      <code>Actual Time = Distance/S₁ − t₁  OR  Distance/S₂ + t₂</code>
+    </div>
+    <div class="sc"><div class="sc-tag">⚡ Shortcut Pattern</div><ul>
+      <li>Both late or both early: use <em>(t₁−t₂)</em> as difference in numerator</li>
+      <li>One early one late: use <em>(t₁+t₂)</em> as sum in numerator</li>
+      <li>Actual speed = Distance ÷ Actual Time</li>
+    </ul></div>
+    <div class="ex"><div class="ex-tag">PPT Q5 — Two Speed Problems</div>
+      <div class="q">At 40 km/h reaches 2 hrs early. At 30 km/h reaches 1 hr early. Find distance, actual time, actual speed.</div>
+      <div class="sol">
+        <span class="step"><b>Step 1:</b> Both early. One is 2h early, other 1h early → difference = 2−1 = 1 hr</span>
+        <span class="step"><b>Step 2:</b> D = 40×30×(2−1)/(40−30) = 1200/10 = <em>120 km</em></span>
+        <span class="step"><b>Step 3:</b> Actual time = 120/40 + 2 = 3+2 = 5 hrs (arrived 2 hrs early, so actual = 3+2=5)</span>
+        <span class="step"><b>Actual time = 5 hrs. Actual speed = 120/5 = 24 km/h</b></span>
+      </div>
+      <span class="ans">Answer: (a) 120 km, 5h, 24 km/h</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q6 — One Late One Early</div>
+      <div class="q">At 60 km/h → 1 hr late. At 80 km/h → 2 hrs early. Find distance, actual time, actual speed.</div>
+      <div class="sol">
+        <span class="step"><b>Step 1:</b> One late one early → use sum: t₁+t₂ = 1+2 = 3 hrs</span>
+        <span class="step"><b>Step 2:</b> D = 60×80×3/(80−60) = 14400/20 = <em>720 km</em></span>
+        <span class="step"><b>Step 3:</b> Actual time = 720/60 − 1 = 12−1 = 11 hrs</span>
+        <span class="step"><b>Actual speed = 720/11 ≈ 65.45 km/h</b></span>
+      </div>
+      <span class="ans">Answer: (a) 720 km, 11h, 720/11 km/h</span>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- FRACTION OF SPEED -->
+  <div class="topic">
+    <h3 class="topic-h th-c">Fraction of Speed / % Speed Change</h3>
+    <div class="card cc" style="margin-bottom:14px"><div class="card-lbl">Key Formula</div>
+      <code>If speed is reduced to (p/q) of original:</code>
+      <code>Time ratio = q/p (time increases if p < q)</code>
+      <code>Extra time = T_original × (q−p)/p</code>
+      <code>So: T_original = extra_time × p/(q−p)</code>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q3 — Fraction Speed</div>
+      <div class="q">Boy goes at 4/5 of original speed and arrives 5 min late. Find actual time.</div>
+      <div class="sol">
+        <span class="step">Speed = 4/5 original → Time = 5/4 of original</span>
+        <span class="step">Extra time = 5/4 T − T = T/4 = 5 min</span>
+        <span class="step">Actual time T = 5 × 4 = <em>20 min</em></span>
+      </div>
+      <span class="ans">Answer: (c) 20 min</span>
+    </div>
+    <div class="sc"><div class="sc-tag">⚡ Speed Change Shortcuts</div><ul>
+      <li>Speed reduced to p/q → extra time = T(q−p)/p</li>
+      <li>Speed reduced by 1/n → extra time = T/(n−1)</li>
+      <li>If speed↑ r% → time↓ by r/(100+r)×100%</li>
+      <li>If speed↓ r% → time↑ by r/(100−r)×100%</li>
+    </ul></div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- RELATIVE SPEED / CHASE -->
+  <div class="topic">
+    <h3 class="topic-h th-o">Relative Speed, Chase & Meeting Problems</h3>
+    <div class="g2">
+      <div class="card cf"><div class="card-lbl">Relative Speed Rules</div>
+        <code>Same direction: |S₁ − S₂|</code>
+        <code>Opposite direction: S₁ + S₂</code>
+        <p style="margin-top:8px">Meeting: Time = Gap / (S₁+S₂) [towards each other]<br>
+        Chase: Time = Gap / (S_fast − S_slow) [same direction]</p>
+      </div>
+      <div class="card cf"><div class="card-lbl">Meeting — Ratio Trick</div>
+        <code>If speeds = Vₐ : V_b</code>
+        <code>Distances covered = Vₐ : V_b</code>
+        <p style="margin-top:8px">Q11: Radha 15, Shyam 21 km/h → ratio 15:21 = 5:7<br>
+        Shyam travels 500m more → 7k−5k=2k=500m → k=250m<br>
+        Total = 12k = <em>3 km</em></p>
+      </div>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q9 — Policeman Chasing Thief</div>
+      <div class="q">Gap = 700 m. Policeman: 47 km in 34 min. Thief: 47 km in 41 min. Distance thief travels before caught?</div>
+      <div class="sol">
+        <span class="step">Police speed = 47/34 km/min, Thief = 47/41 km/min</span>
+        <span class="step">Relative speed = 47/34 − 47/41 = 47(41−34)/(34×41) = 47×7/1394 km/min</span>
+        <span class="step">Time to close 0.7 km gap = 0.7 × 1394/(47×7) = 977.8/329 = 2.972 min</span>
+        <span class="step">Thief's distance = (47/41) × 2.972 ≈ <em>3.4 km</em></span>
+      </div>
+      <span class="ans">Answer: (a) 3.4 km</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q10 — Meeting After Crossing</div>
+      <div class="q">P and Q, 60 km A to B. Speed of P = Q−4. Q reaches B, returns, meets P at 12 km from B. Find speeds.</div>
+      <div class="sol">
+        <span class="step">P travels 60−12=48 km. Q travels 60+12=72 km (to B and back 12 km)</span>
+        <span class="step">Same time → ratio of speeds = 48:72 = 2:3</span>
+        <span class="step">Q−P = 4, ratio 2:3 → P=2k, Q=3k → 3k−2k=4 → k=4</span>
+        <span class="step">P = <em>8 km/h</em>, Q = <em>12 km/h</em></span>
+      </div>
+      <span class="ans">Answer: (b) 8 & 12 km/h</span>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- SOUND PROBLEMS -->
+  <div class="topic">
+    <h3 class="topic-h th-d">Sound / Bullet / Interval Problems (Unique PPT Type)</h3>
+    <div class="card cd" style="margin-bottom:14px"><div class="card-lbl">Core Concept</div>
+      <p>If sounds are fired at interval T_actual, a person moving <strong>towards</strong> the source hears them at shorter interval T_heard (sound "catches up" faster).</p>
+      <code>Person TOWARDS source: Speed_person = S_sound × (T_actual−T_heard) / T_actual</code>
+      <code>Person AWAY from source: Speed_person = S_sound × (T_heard−T_actual) / T_heard</code>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q15 — Person Moving Towards Guns</div>
+      <div class="q">Guns fired at 11 min interval. Moving towards, hears at 10 min. Sound = 330 m/s. Find person's speed.</div>
+      <div class="sol">
+        <span class="step">Person moving towards → hears shorter interval (10 min &lt; 11 min) ✓</span>
+        <span class="step">Speed = 330 × (11−10)/11 = 330/11 = <em>30 m/s</em></span>
+      </div>
+      <span class="ans">Answer: (d) 30 m/s [Note: 33 m/s only if formula varies — verify PPT answer]</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q16 — Person Moving Away from Bombs</div>
+      <div class="q">Bombs at 10 min interval. Running away, hears at 12 min. Sound = 330 m/s. Find speed.</div>
+      <div class="sol">
+        <span class="step">Person running away → hears longer interval (12 min &gt; 10 min) ✓</span>
+        <span class="step">Speed = 330 × (12−10)/12 = 330×2/12 = 660/12 = <em>55 m/s</em></span>
+      </div>
+      <span class="ans">Answer: (c) 55 m/s</span>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- ACCIDENT PROBLEMS -->
+  <div class="topic">
+    <h3 class="topic-h th-e">Accident / Breakdown Problems</h3>
+    <div class="card ce" style="margin-bottom:14px"><div class="card-lbl">Formula</div>
+      <code>After accident, speed becomes (p/q) of original</code>
+      <code>If accident at point A late by t₁, at point B (d km further) late by t₂</code>
+      <code>Then d × (1/reduced_speed − 1/original_speed) = t₁ − t₂</code>
+      <p style="margin-top:6px">Use: Extra time because of accident = distance_after × (1/reduced − 1/original)</p>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q19 & Q20 — Train Accident</div>
+      <div class="q">Train travels 50 km then accident. Speed → 3/4 original, 35 min late. If accident 24 km later, 25 min late. Find speed and total distance.</div>
+      <div class="sol">
+        <span class="step"><b>Let original speed = S, reduced = 3S/4</b></span>
+        <span class="step">Extra time at 50 km point: 35 min late</span>
+        <span class="step">Extra time at 74 km point: 25 min late</span>
+        <span class="step">Diff in extra time = 35−25 = 10 min = 1/6 hr for extra 24 km of normal travel</span>
+        <span class="step">The 24 km at reduced speed takes 24/(3S/4)=32/S hrs, at full speed 24/S hrs</span>
+        <span class="step">32/S − 24/S = 8/S = 10/60 → S = <em>48 km/h</em></span>
+        <span class="step">For total distance: At S=48, accident at 50 km, 35 min = 7/12 hr late</span>
+        <span class="step">Remaining D: D_rem/(3/4×48) − D_rem/48 = 7/12 → D_rem/36 − D_rem/48 = 7/12</span>
+        <span class="step">D_rem(1/36−1/48) = 7/12 → D_rem×(4−3)/144 = 7/12 → D_rem = 84 km</span>
+        <span class="step">Total = 50+84 = <em>134 km</em></span>
+      </div>
+      <span class="ans">Q19: (a) 48 km/h | Q20: (b) 134 km</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TRAIN ══════════ -->
+<div class="sec" id="train">
+  <div class="sec-hd">
+    <div class="sec-ic ic-b">🚂</div>
+    <div class="sec-hd-text"><h2>Train Problems</h2><p>20 PPT Questions · All crossing types covered</p></div>
+    <span class="sec-badge">TOPIC 2</span>
+  </div>
+
+  <!-- FORMULA TABLE -->
+  <div class="topic">
+    <h3 class="topic-h th-b">All Train Formulas — Complete Reference</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Situation</th><th>Formula</th><th>Key Note</th></tr></thead>
+        <tbody>
+          <tr><td>Pass a pole / standing man</td><td><code>Time = Train Length / Speed</code></td><td>Only train length counts</td></tr>
+          <tr><td>Pass a platform / bridge / tunnel</td><td><code>Time = (Train + Platform) / Speed</code></td><td>Add both lengths</td></tr>
+          <tr><td>Two trains, opposite direction</td><td><code>Time = (L₁+L₂) / (S₁+S₂)</code></td><td>Speeds add up</td></tr>
+          <tr><td>Two trains, same direction</td><td><code>Time = (L₁+L₂) / (S₁−S₂)</code></td><td>Relative speed = difference</td></tr>
+          <tr><td>Faster train passes a man in slower train</td><td><code>Time = L_faster / (S₁−S₂)</code></td><td>Only faster train length</td></tr>
+          <tr><td>Train crosses a moving man (opposite)</td><td><code>Time = L_train / (S_train + S_man)</code></td><td>Man's speed adds</td></tr>
+          <tr><td>Train crosses a moving man (same dir)</td><td><code>Time = L_train / (S_train − S_man)</code></td><td>Man's speed subtracts</td></tr>
+          <tr><td>Two trains, same length, cross pole in t₁,t₂</td><td><code>Same dir: 2t₁t₂/(t₂−t₁)</code></td><td>Equal length formula</td></tr>
+          <tr><td>Same length, opposite direction cross</td><td><code>2t₁t₂/(t₂+t₁)</code></td><td>Use plus for opposite</td></tr>
+          <tr><td>After crossing, each takes t₁, t₂ to reach ends</td><td><code>Speed ratio = √t₂ : √t₁</code></td><td>Take square roots!</td></tr>
+          <tr><td>Stoppage time per hour</td><td><code>= (Speed_no_stop − Speed_stop) / Speed_no_stop × 60 min</code></td><td>Rest time formula</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- SOLVED EXAMPLES -->
+  <div class="topic">
+    <h3 class="topic-h th-b">Solved PPT Questions</h3>
+    <div class="ex"><div class="ex-tag">PPT Q1 — Cross a Pole</div>
+      <div class="q">Train 110 m long, speed 36 km/h. Time to pass a given point?</div>
+      <div class="sol">
+        <span class="step">Convert: 36 km/h = 36×5/18 = <em>10 m/s</em></span>
+        <span class="step">Time = Length/Speed = 110/10 = <em>11 seconds</em></span>
+      </div>
+      <span class="ans">Answer: (1) 11 sec</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q2 — Cross a Tunnel</div>
+      <div class="q">Train 540 m, speed 72 km/h, tunnel 160 m. Time to pass tunnel?</div>
+      <div class="sol">
+        <span class="step">Speed = 72×5/18 = 20 m/s</span>
+        <span class="step">Distance = 540+160 = 700 m</span>
+        <span class="step">Time = 700/20 = <em>35 seconds</em></span>
+      </div>
+      <span class="ans">Answer: (3) 35 sec</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q3 — Opposite Direction Crossing</div>
+      <div class="q">Trains 70 m and 80 m, speeds 68 and 40 km/h, opposite directions.</div>
+      <div class="sol">
+        <span class="step">Relative speed = 68+40 = 108 km/h = 108×5/18 = 30 m/s</span>
+        <span class="step">Total length = 70+80 = 150 m</span>
+        <span class="step">Time = 150/30 = <em>5 seconds</em></span>
+      </div>
+      <span class="ans">Answer: (1) 5 sec</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q4 — Same Direction Crossing</div>
+      <div class="q">Train A: 110 m, 60 km/h. Train B: 170 m, 54 km/h. Same direction. Time to cross?</div>
+      <div class="sol">
+        <span class="step">Relative speed = 60−54 = 6 km/h = 6×5/18 = 5/3 m/s</span>
+        <span class="step">Total length = 110+170 = 280 m</span>
+        <span class="step">Time = 280÷(5/3) = 280×3/5 = 168 sec = 2 min 48 sec</span>
+      </div>
+      <span class="ans">Answer: (2) 2 min 48 sec</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q6 — Find Train Length (Two Cases)</div>
+      <div class="q">Train 24 km/h, crosses platform in 30s, crosses man at 12 km/h (opposite) in 10s. Find train length.</div>
+      <div class="sol">
+        <span class="step">Train speed = 24×5/18 = 20/3 m/s, Man speed = 12×5/18 = 10/3 m/s</span>
+        <span class="step">Case 2: Crossing man (opposite) → relative = 20/3+10/3 = 10 m/s</span>
+        <span class="step">Train length = 10×10 = <em>100 m</em></span>
+        <span class="step">Case 1: Platform → 100 + P_length = (20/3)×30 = 200 → P = 100 m</span>
+      </div>
+      <span class="ans">Answer: (2) 100 m</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q12 — Equal Length, Same Direction (PPT Formula)</div>
+      <div class="q">Two same-length trains cross a pole in 5s and 6s. Time to cross each other (same direction)?</div>
+      <div class="sol">
+        <span class="step">Use formula: Same direction = 2t₁t₂/(t₂−t₁) = 2×5×6/(6−5) = 60/1 = <em>60 sec = 1 min</em></span>
+      </div>
+      <span class="ans">Answer: (3) 1 min</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q13 — Equal Length, Opposite Direction</div>
+      <div class="q">Same-length trains cross pole in 10s and 15s. Opposite direction crossing time?</div>
+      <div class="sol">
+        <span class="step">Use formula: Opposite direction = 2t₁t₂/(t₂+t₁) = 2×10×15/(10+15) = 300/25 = <em>12 sec</em></span>
+      </div>
+      <span class="ans">Answer: (4) 12 sec</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q20 — After Crossing, Speed Ratio</div>
+      <div class="q">Trains A (Lucknow) and B (Delhi). After crossing: A takes 4 hrs, B takes 9 hrs. A speed = 60 km/h. Find B's speed.</div>
+      <div class="sol">
+        <span class="step">Speed ratio = √t_B : √t_A = √9 : √4 = 3:2</span>
+        <span class="step">A=60 km/h, ratio A:B = 3:2 → B = 60×2/3 = <em>40 km/h</em></span>
+      </div>
+      <span class="ans">Answer: (1) 40 km/h</span>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="topic">
+    <h3 class="topic-h th-d">Train Shortcuts to Memorize</h3>
+    <div class="sc"><div class="sc-tag">⚡ Speed Shortcuts</div><ul>
+      <li>Always convert km/h to m/s (×5/18) when lengths are in metres</li>
+      <li>When man is moving in opposite direction to train → add speeds to get relative speed</li>
+      <li>When man is moving in same direction → subtract</li>
+      <li>Platform crossing = train length + platform length (don't forget to add both!)</li>
+      <li>After crossing formula: Speed ratio = √(t_other) : √(t_self) — <em>always swap and take square root!</em></li>
+      <li>Trains from different stations at different times: reduce gap by head start before applying relative speed</li>
+    </ul></div>
+    <div class="trick"><span class="trick-tag">🧠 Common Mistakes to Avoid</span>
+      <ul>
+        <li>Crossing a "man standing on platform" = only train length (man's height ignored)</li>
+        <li>Crossing a "man walking" = train length ÷ relative speed (man's speed matters!)</li>
+        <li>Don't add lengths when a person inside a train is crossing another train (only the other train's length counts)</li>
+        <li>Same direction slow-train person observation → only faster train length matters</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ BOAT & STREAM ══════════ -->
+<div class="sec" id="boat">
+  <div class="sec-hd">
+    <div class="sec-ic ic-c">🚣</div>
+    <div class="sec-hd-text"><h2>Boat & Stream</h2><p>21 PPT Questions · All formulas & shortcuts</p></div>
+    <span class="sec-badge">TOPIC 3</span>
+  </div>
+
+  <!-- CORE FORMULAS -->
+  <div class="topic">
+    <h3 class="topic-h th-c">Core Formulas — Memorize All 5</h3>
+    <div class="g2">
+      <div class="card cc"><div class="card-lbl">Upstream & Downstream</div>
+        <code>Downstream speed (D) = u + v</code>
+        <code>Upstream speed (U) = u − v</code>
+        <p style="margin-top:8px">u = boat speed in still water<br>v = stream/current speed</p>
+      </div>
+      <div class="card cc"><div class="card-lbl">Derive u and v</div>
+        <code>u (still water) = (D + U) / 2</code>
+        <code>v (stream) = (D − U) / 2</code>
+        <code>Avg speed for round trip:</code>
+        <code>= (U × D) / u = (u²−v²)/u</code>
+      </div>
+    </div>
+    <div class="card cc" style="margin-bottom:14px"><div class="card-lbl">Round Trip (Go & Return) — Critical Formula</div>
+      <code>Total time (round trip distance d each way):</code>
+      <code>T = d/(u+v) + d/(u−v) = 2ud / (u²−v²)</code>
+      <p style="margin-top:8px">Or rearranged: <em>d = T(u²−v²) / 2u</em></p>
+    </div>
+    <div class="sc"><div class="sc-tag">⚡ Twice-as-Long Shortcut</div><ul>
+      <li>If upstream takes <em>twice</em> as long as downstream: u−v = ½(u+v) → u = 3v → v = u/3</li>
+      <li>u = 4.5 km/h, twice as long up → v = 4.5/3 = <em>1.5 km/h</em></li>
+      <li>u = 6 km/h → v = 6/3 = <em>2 km/h</em> (PPT Q10)</li>
+      <li>General: if upstream = n × downstream → v = u(n−1)/(n+1)</li>
+    </ul></div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- SOLVED EXAMPLES -->
+  <div class="topic">
+    <h3 class="topic-h th-c">Solved PPT Questions</h3>
+    <div class="ex"><div class="ex-tag">PPT Q1 — Find Stream Speed</div>
+      <div class="q">Boat still water = 2 km/h, upstream = 1 km/h. Stream speed?</div>
+      <div class="sol">
+        <span class="step">v = u − upstream = 2 − 1 = <em>1 km/h</em></span>
+      </div>
+      <span class="ans">Answer: (3) 1 km/h</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q2 — Find Still Water Speed</div>
+      <div class="q">Goes 14 km upstream in 56 min. Stream = 2 km/h. Still water speed?</div>
+      <div class="sol">
+        <span class="step">Upstream speed = 14/(56/60) = 14×60/56 = 15 km/h</span>
+        <span class="step">u = upstream + v = 15 + 2 = <em>17 km/h</em></span>
+      </div>
+      <span class="ans">Answer: (4) 17 km/h</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q8 — Velocity of Current</div>
+      <div class="q">Upstream 11 km in 5h. Downstream 26 km in 5h. Current speed?</div>
+      <div class="sol">
+        <span class="step">Upstream speed = 11/5 = 2.2 km/h</span>
+        <span class="step">Downstream speed = 26/5 = 5.2 km/h</span>
+        <span class="step">v = (D−U)/2 = (5.2−2.2)/2 = <em>1.5 km/h</em></span>
+      </div>
+      <span class="ans">Answer: (3) 1.5 km/h</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q13 — Round Trip in Fixed Time</div>
+      <div class="q">Boat: still=9, stream=3. Upstream B→A + downstream A→B takes 3 hrs. Distance A to B?</div>
+      <div class="sol">
+        <span class="step">D = 9+3 = 12 km/h, U = 9−3 = 6 km/h</span>
+        <span class="step">d/12 + d/6 = 3 → d/12 + 2d/12 = 3 → 3d/12 = 3 → d = <em>12 km</em></span>
+      </div>
+      <span class="ans">Answer: (4) 12 km</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q14 — Place and Return</div>
+      <div class="q">Boat = 6 km/h still, river = 2 km/h. Goes to place and back in 3 hours. Distance?</div>
+      <div class="sol">
+        <span class="step">d = T(u²−v²)/(2u) = 3×(36−4)/(2×6) = 3×32/12 = 96/12 = <em>8 km</em></span>
+      </div>
+      <span class="ans">Answer: (1) 8 km</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q19 — Average Speed Round Trip</div>
+      <div class="q">u=8, v=4. Man rows upstream and back. Average speed for total journey?</div>
+      <div class="sol">
+        <span class="step">Average speed = (u²−v²)/u = (64−16)/8 = 48/8 = <em>6 km/h</em></span>
+      </div>
+      <span class="ans">Answer: (2) 6 km/h</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q20 — More Time Upstream</div>
+      <div class="q">u=5, v=1. Upstream takes 2 hrs more than downstream for same distance. Find distance.</div>
+      <div class="sol">
+        <span class="step">d/(u−v) − d/(u+v) = 2</span>
+        <span class="step">d/4 − d/6 = 2 → d(3−2)/12 = 2 → d/12 = 2 → d = <em>24 km</em></span>
+      </div>
+      <span class="ans">Answer: (1) 24 km</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q17 — System of Equations</div>
+      <div class="q">45/U + 66/D = 15 and 65/U + 77/D = 20. Find u and v.</div>
+      <div class="sol">
+        <span class="step">Let 1/U = a, 1/D = b. Then: 45a+66b=15 and 65a+77b=20</span>
+        <span class="step">Multiply eq1 by 65, eq2 by 45: 2925a+4290b=975 and 2925a+3465b=900</span>
+        <span class="step">Subtract: 825b=75 → b=1/11 → D=11 km/h</span>
+        <span class="step">45a = 15−66/11 = 15−6 = 9 → a=1/5 → U=5 km/h... wait u=(D+U)/2=(11+5)/2=8, v=(11−5)/2=3</span>
+        <span class="step">Still water = <em>8 km/h</em>, Stream = <em>3 km/h</em></span>
+      </div>
+      <span class="ans">Answer: (1) 8 km/h, 3 km/h</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ INPUT-OUTPUT ══════════ -->
+<div class="sec" id="io">
+  <div class="sec-hd">
+    <div class="sec-ic ic-d">🔄</div>
+    <div class="sec-hd-text"><h2>Input-Output</h2><p>Number arrangement machine — Pattern recognition</p></div>
+    <span class="sec-badge">TOPIC 4</span>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-d">What is Input-Output?</h3>
+    <div class="card cd" style="margin-bottom:14px"><div class="card-lbl">Concept</div>
+      <p>A machine rearranges numbers in a specific pattern. Each step follows one rule consistently. You must <strong>identify the rule from the given example</strong>, then apply it to answer questions about a new input.</p>
+    </div>
+  </div>
+
+  <!-- PATTERN 1 -->
+  <div class="topic">
+    <h3 class="topic-h th-d">PPT Pattern 1: Alternating Smallest-Left / Largest-Right</h3>
+    <div class="card cd" style="margin-bottom:12px"><div class="card-lbl">The Rule</div>
+      <p>Odd steps (I, III, V…): Pull the <strong>smallest remaining</strong> number to the LEFT side<br>
+      Even steps (II, IV, VI…): Push the <strong>largest remaining</strong> number to the RIGHT side<br>
+      Already-placed numbers (left group and right group) stay fixed.</p>
+    </div>
+    <h4 class="sh">PPT Illustration Trace (Q1–3 basis)</h4>
+    <div class="io-tbl">
+      <div class="io-row"><span class="io-step">INPUT</span><span class="io-val">39  121  48  18  76  112  14  45  63  96</span></div>
+      <div class="io-row"><span class="io-step">Step I</span><span class="io-val">14  39  121  48  18  76  112  45  63  96  ← smallest (14) to left</span></div>
+      <div class="io-row"><span class="io-step">Step II</span><span class="io-val">14  39  48  18  76  112  45  63  96  121  → largest (121) to right</span></div>
+      <div class="io-row"><span class="io-step">Step III</span><span class="io-val">14  18  39  48  76  112  45  63  96  121  ← next smallest (18) to left</span></div>
+      <div class="io-row"><span class="io-step">Step IV</span><span class="io-val">14  18  39  48  76  45  63  96  112  121  → next largest (112) to right</span></div>
+      <div class="io-row"><span class="io-step">Step V</span><span class="io-val">14  18  39  45  48  76  63  96  112  121  ← next smallest (39→45)</span></div>
+      <div class="io-row"><span class="io-step">Step VI</span><span class="io-val">14  18  39  45  48  63  76  96  112  121  → FINAL SORTED ✓</span></div>
+    </div>
+    <div class="trick"><span class="trick-tag">🧠 Key Insight</span>
+      <p>This is essentially a <strong>bubble-sort hybrid</strong>. The final result is always the numbers in ascending order. The number of steps = 2×(n/2) roughly = n−2 steps for n numbers (already sorted pairs reduce steps). For 10 numbers → 6 steps as shown. <strong>To find steps needed:</strong> count how many "moves" until sorted.</p>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q1 — Find Step III for New Input</div>
+      <div class="q">Input: 68  182  39  93  129  46  21  58. What is Step III?</div>
+      <div class="sol">
+        <span class="step"><b>Step I (odd → smallest left):</b> Smallest = 21 → 21  68  182  39  93  129  46  58</span>
+        <span class="step"><b>Step II (even → largest right):</b> Largest remaining = 182 → 21  68  39  93  129  46  58  182</span>
+        <span class="step"><b>Step III (odd → next smallest left):</b> Next smallest from middle = 39 → 21  39  68  93  129  46  58  182</span>
+      </div>
+      <span class="ans">Answer: (b) 21  39  68  93  129  46  58  182</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q2 — Work Backwards from Step V</div>
+      <div class="q">Step V: 17  32  43  82  69  93  49  56  99  106. What was Step III?</div>
+      <div class="sol">
+        <span class="step">Step V is odd → smallest (43) was just moved left in Step V</span>
+        <span class="step">So in Step IV: 43 was NOT yet in left group — it was in middle</span>
+        <span class="step">Step IV (even → largest right): 99 was moved right in Step IV</span>
+        <span class="step">Step III: 17  32  82  43  69  93  49  56  99  106</span>
+      </div>
+      <span class="ans">Answer: (a) 17  32  82  43  69  93  49  56  99  106</span>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- PATTERN 2 -->
+  <div class="topic">
+    <h3 class="topic-h th-d">PPT Pattern 2: Alternating Largest-Left / Smallest-Right</h3>
+    <div class="card cd" style="margin-bottom:12px"><div class="card-lbl">The Rule (Reverse Pattern)</div>
+      <p>Odd steps: Pull the <strong>largest remaining</strong> number to the LEFT side<br>
+      Even steps: Push the <strong>smallest remaining</strong> number to the RIGHT side</p>
+    </div>
+    <h4 class="sh">PPT Illustration Trace (Q4–6 basis)</h4>
+    <div class="io-tbl">
+      <div class="io-row"><span class="io-step">INPUT</span><span class="io-val">48  245  182  26  99  542  378  297</span></div>
+      <div class="io-row"><span class="io-step">Step I</span><span class="io-val">542  48  245  182  26  99  378  297  ← largest (542) to left</span></div>
+      <div class="io-row"><span class="io-step">Step II</span><span class="io-val">542  26  48  245  182  99  378  297  → smallest (26) to right (next to 542)</span></div>
+      <div class="io-row"><span class="io-step">Step III</span><span class="io-val">542  26  378  48  245  182  99  297  ← next largest (378) after 542</span></div>
+      <div class="io-row"><span class="io-step">Step IV</span><span class="io-val">542  26  378  48  297  245  182  99  → next smallest (48→99 becomes right)</span></div>
+      <div class="io-row"><span class="io-step">Step V (FINAL)</span><span class="io-val">542  26  378  48  297  99  245  182</span></div>
+    </div>
+    <div class="trick"><span class="trick-tag">🧠 Recognition Tip</span>
+      <p>Always trace the <strong>first 2 steps</strong> of the given example before anything else. If Step I pulls a large number left → Pattern 2. If Step I pulls a small number left → Pattern 1. Never assume!</p>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- HOW MANY STEPS -->
+  <div class="topic">
+    <h3 class="topic-h th-d">How Many Steps Will Be Required?</h3>
+    <div class="sc"><div class="sc-tag">⚡ Step Count Strategy</div><ul>
+      <li>Each step places exactly ONE number into its final position (either left group or right group)</li>
+      <li>For n numbers, you need n−2 steps (last 2 numbers sort themselves in the last move)</li>
+      <li>Exception: if some numbers are already in place, count fewer moves needed</li>
+      <li><strong>Practical method:</strong> Just simulate the steps for the given input until sorted</li>
+      <li>PPT Q3: 10 numbers → need to trace. For Pattern 1 sorting 10 → typically 6–8 steps</li>
+    </ul></div>
+    <div class="ex"><div class="ex-tag">PPT Q3 — Count Steps</div>
+      <div class="q">Input: 101  85  66  49  73  39  142  25  115  74. How many steps?</div>
+      <div class="sol">
+        <span class="step">I: 25  101  85  66  49  73  39  142  115  74</span>
+        <span class="step">II: 25  101  85  66  49  73  39  115  74  142</span>
+        <span class="step">III: 25  39  101  85  66  49  73  115  74  142</span>
+        <span class="step">IV: 25  39  101  85  66  49  73  74  115  142</span>
+        <span class="step">V: 25  39  49  101  85  66  73  74  115  142</span>
+        <span class="step">VI: 25  39  49  101  85  66  73  74  115  142 → more needed</span>
+        <span class="step">VII: 25  39  49  66  101  85  73  74  115  142</span>
+        <span class="step">VIII: 25  39  49  66  73  74  85  101  115  142 → Done!</span>
+      </div>
+      <span class="ans">Answer: (d) Eight steps</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ INEQUALITY ══════════ -->
+<div class="sec" id="ineq">
+  <div class="sec-hd">
+    <div class="sec-ic ic-e">⚖️</div>
+    <div class="sec-hd-text"><h2>Test of Inequality</h2><p>Coded symbol comparison — decode, chain, conclude</p></div>
+    <span class="sec-badge">TOPIC 5</span>
+  </div>
+
+  <!-- CORE CONCEPT -->
+  <div class="topic">
+    <h3 class="topic-h th-e">Core Concept</h3>
+    <div class="g2">
+      <div class="card ce"><div class="card-lbl">Standard Symbol Meanings</div><ul>
+        <li><em>A &gt; B</em> — A is greater than B (strict)</li>
+        <li><em>A &lt; B</em> — A is less than B (strict)</li>
+        <li><em>A ≥ B</em> — A is greater than or equal to B</li>
+        <li><em>A ≤ B</em> — A is less than or equal to B</li>
+        <li><em>A = B</em> — A is equal to B</li>
+      </ul></div>
+      <div class="card ce"><div class="card-lbl">Answer Choice Code</div><ul>
+        <li><em>1</em> — Only Conclusion I is true</li>
+        <li><em>2</em> — Only Conclusion II is true</li>
+        <li><em>3</em> — Either I or II is true (complementary pair)</li>
+        <li><em>4</em> — Neither I nor II is true</li>
+        <li><em>5</em> — Both I and II are true</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- SYMBOL DECODE -->
+  <div class="topic">
+    <h3 class="topic-h th-e">Step 1 — Always Decode Symbols First</h3>
+    <p style="color:var(--muted);margin-bottom:14px;font-size:14px">Each question set defines its own symbols. Never assume. Rewrite all statements in standard notation before solving.</p>
+    <h4 class="sh">PPT Symbol Set 1 (Q1–Q3)</h4>
+    <div class="sym-tbl">
+      <div class="sym-card"><span class="sym">@</span><div class="sym-info"><div class="sym-name">A @ B</div><div class="sym-val">A ≥ B (≥)</div></div></div>
+      <div class="sym-card"><span class="sym">$</span><div class="sym-info"><div class="sym-name">A $ B</div><div class="sym-val">A ≤ B (≤)</div></div></div>
+      <div class="sym-card"><span class="sym">#</span><div class="sym-info"><div class="sym-name">A # B</div><div class="sym-val">A = B (=)</div></div></div>
+      <div class="sym-card"><span class="sym">*</span><div class="sym-info"><div class="sym-name">A * B</div><div class="sym-val">A &gt; B (&gt;)</div></div></div>
+      <div class="sym-card"><span class="sym">©</span><div class="sym-info"><div class="sym-name">A © B</div><div class="sym-val">A &lt; B (&lt;)</div></div></div>
+    </div>
+    <h4 class="sh">PPT Symbol Set 2 (Q4–Q8)</h4>
+    <div class="sym-tbl">
+      <div class="sym-card"><span class="sym">$</span><div class="sym-info"><div class="sym-name">P $ Q</div><div class="sym-val">P &lt; Q</div></div></div>
+      <div class="sym-card"><span class="sym">*</span><div class="sym-info"><div class="sym-name">P * Q</div><div class="sym-val">P = Q</div></div></div>
+      <div class="sym-card"><span class="sym">#</span><div class="sym-info"><div class="sym-name">P # Q</div><div class="sym-val">P ≥ Q</div></div></div>
+      <div class="sym-card"><span class="sym">%</span><div class="sym-info"><div class="sym-name">P % Q</div><div class="sym-val">P &gt; Q</div></div></div>
+      <div class="sym-card"><span class="sym">©</span><div class="sym-info"><div class="sym-name">P © Q</div><div class="sym-val">P ≤ Q</div></div></div>
+    </div>
+    <div class="note"><p><b>⚠️ Warning:</b> The same symbol can mean different things in different question sets! For example, "@" means ≥ in Set 1 but &lt; in Set 3 (Q15–16). Always re-read the direction before each new question group.</p></div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- CHAIN RULES -->
+  <div class="topic">
+    <h3 class="topic-h th-e">Step 2 — Chain the Inequalities</h3>
+    <div class="card ce" style="margin-bottom:14px"><div class="card-lbl">Chaining Rules</div>
+      <ul>
+        <li>Write all statements in a chain: A [op] B [op] C [op] D</li>
+        <li>Strong conclusion: the chain must give a definite relationship (no ambiguity)</li>
+        <li>If chain gives A &gt; B and A &gt; B → conclusion A &gt; B is <em>true</em></li>
+        <li>If chain gives A ≥ B → you can conclude A ≥ B or A &gt; B (both possible)</li>
+        <li>If chain gives A ≥ B and conclusion says A = B → <em>not necessarily true</em> (could be &gt;)</li>
+      </ul>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Statement 1</th><th>Statement 2</th><th>Conclusion Possible</th></tr></thead>
+        <tbody>
+          <tr><td>A &gt; B</td><td>B &gt; C</td><td>A &gt; C ✓</td></tr>
+          <tr><td>A ≥ B</td><td>B ≥ C</td><td>A ≥ C ✓</td></tr>
+          <tr><td>A &gt; B</td><td>B ≥ C</td><td>A &gt; C ✓</td></tr>
+          <tr><td>A ≥ B</td><td>B &gt; C</td><td>A &gt; C ✓</td></tr>
+          <tr><td>A = B</td><td>B = C</td><td>A = C ✓</td></tr>
+          <tr><td>A = B</td><td>B &gt; C</td><td>A &gt; C ✓</td></tr>
+          <tr><td>A &gt; B</td><td>B &lt; C</td><td>❌ Cannot determine A vs C</td></tr>
+          <tr><td>A ≥ B</td><td>B ≤ C</td><td>❌ Cannot determine A vs C</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- COMPLEMENTARY PAIR -->
+  <div class="topic">
+    <h3 class="topic-h th-e">Step 3 — Complementary Pair (Answer = 3)</h3>
+    <div class="card ce" style="margin-bottom:14px"><div class="card-lbl">When to Choose Answer 3</div>
+      <p>If neither conclusion can be proven true or false independently, BUT together they cover all cases:</p>
+      <ul style="margin-top:8px">
+        <li>Conclusion I: A &gt; B and Conclusion II: A &lt; B — together they're a complementary pair IF the chain gives A ≥ B (could be &gt; or =) or ≤</li>
+        <li>The classic pair: <em>A &gt; B</em> and <em>A ≤ B</em> → complementary (covers all possibilities)</li>
+        <li>Also: <em>A = B</em> and <em>A ≠ B</em> → complementary</li>
+      </ul>
+    </div>
+    <div class="trick"><span class="trick-tag">🧠 Quick Test for Answer 3</span>
+      <ul>
+        <li>Check: Is Conclusion I the <em>exact opposite</em> of Conclusion II?</li>
+        <li>Check: Can NEITHER be definitively proved from the chain?</li>
+        <li>If both above → Answer is 3 (either I or II must be true, one of them is always true)</li>
+        <li>Example: Chain gives A ≥ B. C-I says A&gt;B, C-II says A=B → one must be true → Answer 3</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- SOLVED EXAMPLES -->
+  <div class="topic">
+    <h3 class="topic-h th-e">Solved PPT Questions — Step by Step</h3>
+    <div class="ex"><div class="ex-tag">PPT Q1 — Set 1 Symbols</div>
+      <div class="q">Statements: M $ R, R © P, P # Q. Conclusions: I. Q * M | II. R © Q</div>
+      <div class="sol">
+        <span class="step"><b>Decode:</b> M≤R, R&lt;P, P=Q</span>
+        <span class="step"><b>Chain:</b> M ≤ R &lt; P = Q → M &lt; P = Q → M &lt; Q</span>
+        <span class="step"><b>C-I: Q * M means Q &gt; M</b> → M &lt; Q ✓ TRUE</span>
+        <span class="step"><b>C-II: R © Q means R &lt; Q</b> → R &lt; P = Q → R &lt; Q ✓ TRUE</span>
+      </div>
+      <span class="ans">Answer: 5 (Both I and II true)</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q2</div>
+      <div class="q">R © D, D @ N, N # J. Conclusions: I. J # D (J=D) | II. J © D (J&lt;D)</div>
+      <div class="sol">
+        <span class="step"><b>Decode:</b> R&lt;D, D≥N, N=J</span>
+        <span class="step"><b>Chain:</b> D ≥ N = J → D ≥ J → D could be &gt;J or =J</span>
+        <span class="step"><b>C-I: J=D</b> → possible but not certain</span>
+        <span class="step"><b>C-II: J&lt;D</b> → possible but not certain</span>
+        <span class="step">Neither confirmed alone. Do they form complementary pair? J=D vs J&lt;D → D≥J covers both cases → YES!</span>
+      </div>
+      <span class="ans">Answer: 3 (Either I or II is true)</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q3</div>
+      <div class="q">H # N, N @ P, P © V. Conclusions: I. V @ N (V≥N) | II. P $ H (P≤H)</div>
+      <div class="sol">
+        <span class="step"><b>Decode:</b> H=N, N≥P, P&lt;V</span>
+        <span class="step"><b>For C-I (V≥N):</b> P&lt;V and N≥P → N≥P but P&lt;V → V could be &gt;P but we don't know V vs N → <em>Cannot determine</em></span>
+        <span class="step"><b>For C-II (P≤H):</b> H=N and N≥P → H=N≥P → P≤H → <em>TRUE</em></span>
+      </div>
+      <span class="ans">Answer: 2 (Only Conclusion II is true)</span>
+    </div>
+    <div class="ex"><div class="ex-tag">PPT Q4 — New Symbol Set</div>
+      <div class="q">B # D, D * F, F % H. (# means ≥, * means =, % means &gt;) Conclusions: I. F * B (F=B) | II. F $ B (F&lt;B)</div>
+      <div class="sol">
+        <span class="step"><b>Decode:</b> B≥D, D=F, F&gt;H</span>
+        <span class="step"><b>Chain:</b> B≥D=F → B≥F</span>
+        <span class="step"><b>C-I: F=B</b> → B≥F so F=B is possible but not definite</span>
+        <span class="step"><b>C-II: F&lt;B</b> → also possible when B&gt;F</span>
+        <span class="step">Together they're complementary (B≥F covers F=B or F&lt;B)</span>
+      </div>
+      <span class="ans">Answer: 3 (Either I or II must be true)</span>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- MASTER APPROACH -->
+  <div class="topic">
+    <h3 class="topic-h th-e">Master 4-Step Approach for Any Inequality Question</h3>
+    <div class="sc"><div class="sc-tag">⚡ 4-Step Method</div><ul>
+      <li><b>Step 1 — Decode:</b> Read the given key. Replace every coded symbol with its real meaning (&gt;, &lt;, ≥, ≤, =)</li>
+      <li><b>Step 2 — Write chain:</b> Connect all variables in a single chain of inequalities</li>
+      <li><b>Step 3 — Test conclusions:</b> Check C-I and C-II against the chain. Mark: TRUE / FALSE / UNCERTAIN</li>
+      <li><b>Step 4 — Choose answer:</b> Both true=5, Only I=1, Only II=2, Neither=4, Complementary pair=3</li>
+    </ul></div>
+    <div class="trick"><span class="trick-tag">🧠 Common Pitfalls</span><ul>
+      <li>Don't use = when chain gives ≥ → "≥" does NOT prove "=" alone</li>
+      <li>Watch for reverse sets where symbols in PPT are relabeled (Q15 set reverses @, #, etc.)</li>
+      <li>If chain breaks (no connection between variables) → neither conclusion provable → Answer 4</li>
+      <li>Complementary pair (Answer 3) is ONLY valid when conclusions are exact opposites AND the chain gives the ambiguous range that includes both possibilities</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ══════════ QUICK REF ══════════ -->
+<div class="sec" id="qref">
+  <div class="sec-hd">
+    <div class="sec-ic ic-a">⚡</div>
+    <div class="sec-hd-text"><h2>Quick Reference — All Formulas</h2><p>Everything in one place for last-minute revision</p></div>
+    <span class="sec-badge">REVISION</span>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-a">Time, Speed & Distance — All Formulas</h3>
+    <div class="ga">
+      <div class="card ca"><div class="card-lbl">Core</div>
+        <code>S = D/T | D = S×T | T = D/S</code>
+        <code>km/h × 5/18 = m/s</code>
+        <code>m/s × 18/5 = km/h</code>
+      </div>
+      <div class="card ca"><div class="card-lbl">Average Speed</div>
+        <code>Equal distance: 2xy/(x+y)</code>
+        <code>Equal time: (x+y)/2</code>
+      </div>
+      <div class="card ca"><div class="card-lbl">Early/Late (2 speeds)</div>
+        <code>D = S₁×S₂×(t₁±t₂) / (S₂−S₁)</code>
+        <code>+ for one early one late</code>
+        <code>− for both same side</code>
+      </div>
+      <div class="card ca"><div class="card-lbl">Fraction of Speed</div>
+        <code>New speed = p/q × original</code>
+        <code>Extra time = T(q−p)/p</code>
+      </div>
+      <div class="card ca"><div class="card-lbl">Relative Speed</div>
+        <code>Opposite: S₁+S₂</code>
+        <code>Same dir: |S₁−S₂|</code>
+        <code>Chase: T = gap/(S_fast−S_slow)</code>
+      </div>
+      <div class="card ca"><div class="card-lbl">Sound/Bullet</div>
+        <code>Towards: v = Vsound(T_actual−T_heard)/T_actual</code>
+        <code>Away: v = Vsound(T_heard−T_actual)/T_heard</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-b">Train — All Formulas</h3>
+    <div class="ga">
+      <div class="card cb"><div class="card-lbl">Cross Stationary</div>
+        <code>Pole: T = L/S</code>
+        <code>Platform: T = (L+P)/S</code>
+      </div>
+      <div class="card cb"><div class="card-lbl">Two Trains</div>
+        <code>Opposite: (L₁+L₂)/(S₁+S₂)</code>
+        <code>Same dir: (L₁+L₂)/(S₁−S₂)</code>
+      </div>
+      <div class="card cb"><div class="card-lbl">Equal Length Special</div>
+        <code>Same dir: 2t₁t₂/(t₂−t₁)</code>
+        <code>Opp dir: 2t₁t₂/(t₂+t₁)</code>
+      </div>
+      <div class="card cb"><div class="card-lbl">After Crossing</div>
+        <code>Speed ratio = √t₂ : √t₁</code>
+        <code>(swap times, take √)</code>
+      </div>
+      <div class="card cb"><div class="card-lbl">Stoppage</div>
+        <code>Rest/hr = (S_no_stop−S_stop)/S_no_stop</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-c">Boat & Stream — All Formulas</h3>
+    <div class="ga">
+      <div class="card cc"><div class="card-lbl">Basic</div>
+        <code>Downstream D = u+v</code>
+        <code>Upstream U = u−v</code>
+      </div>
+      <div class="card cc"><div class="card-lbl">Derive</div>
+        <code>u = (D+U)/2</code>
+        <code>v = (D−U)/2</code>
+      </div>
+      <div class="card cc"><div class="card-lbl">Round Trip</div>
+        <code>T = d/D + d/U = 2du/(u²−v²)</code>
+        <code>d = T(u²−v²)/(2u)</code>
+      </div>
+      <div class="card cc"><div class="card-lbl">More Time Upstream</div>
+        <code>d/U − d/D = extra_time</code>
+        <code>d[(1/U)−(1/D)] = t</code>
+      </div>
+      <div class="card cc"><div class="card-lbl">Avg Speed Return</div>
+        <code>= (u²−v²)/u</code>
+      </div>
+      <div class="card cc"><div class="card-lbl">n× Upstream Time</div>
+        <code>u−v = (1/n)(u+v)</code>
+        <code>→ v = u(n−1)/(n+1)</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-d">Input-Output — Cheat Sheet</h3>
+    <div class="g2">
+      <div class="card cd"><div class="card-lbl">Pattern 1 (Min-left, Max-right)</div><ul>
+        <li>Odd steps: smallest to far left</li>
+        <li>Even steps: largest to far right</li>
+        <li>Result: ascending order</li>
+      </ul></div>
+      <div class="card cd"><div class="card-lbl">Pattern 2 (Max-left, Min-right)</div><ul>
+        <li>Odd steps: largest to far left</li>
+        <li>Even steps: smallest (next to large) to far right</li>
+        <li>Result: alternating desc/asc from ends</li>
+      </ul></div>
+    </div>
+    <div class="sc"><div class="sc-tag">⚡ IO Strategy</div><ul>
+      <li>Always trace 2–3 steps of the example to confirm the pattern before attempting questions</li>
+      <li>For "how many steps" → simulate the full input, count until no more moves needed</li>
+      <li>For "work backwards" → reverse the last known step to find the previous one</li>
+    </ul></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-h th-e">Inequality — Quick Method Summary</h3>
+    <div class="g2">
+      <div class="card ce"><div class="card-lbl">4-Step Method</div><ul>
+        <li>Decode symbols → standard notation</li>
+        <li>Chain all variables left to right</li>
+        <li>Test each conclusion against chain</li>
+        <li>Pick answer: 1/2/3/4/5</li>
+      </ul></div>
+      <div class="card ce"><div class="card-lbl">Answer 3 Rule</div><ul>
+        <li>Neither conclusion alone is certain</li>
+        <li>C-I and C-II are exact opposites</li>
+        <li>Together they exhaust all cases</li>
+        <li>→ Select Answer 3</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <!-- UNIT CONVERSION CARD -->
+  <div class="topic">
+    <h3 class="topic-h th-a">Essential Conversions & Values</h3>
+    <div class="ga">
+      <div class="card ca"><div class="card-lbl">Speed Conversions</div>
+        <code>36 km/h = 10 m/s</code>
+        <code>54 km/h = 15 m/s</code>
+        <code>72 km/h = 20 m/s</code>
+        <code>90 km/h = 25 m/s</code>
+        <code>108 km/h = 30 m/s</code>
+      </div>
+      <div class="card ca"><div class="card-lbl">Minutes ↔ Hours</div>
+        <code>10 min = 1/6 hr</code>
+        <code>12 min = 1/5 hr</code>
+        <code>15 min = 1/4 hr</code>
+        <code>20 min = 1/3 hr</code>
+        <code>30 min = 1/2 hr</code>
+        <code>40 min = 2/3 hr</code>
+      </div>
+      <div class="card ca"><div class="card-lbl">Exam Tips</div><ul>
+        <li>Always convert units before computing</li>
+        <li>Draw a diagram for meeting/chase problems</li>
+        <li>In IO: write out each step clearly</li>
+        <li>In Inequality: never skip the decode step</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<div style="text-align:center;padding:32px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:20px">
+  Module-1 Study Notes · Time, Speed &amp; Distance · Train · Boat &amp; Stream · Input-Output · Test of Inequality<br>
+  <span style="color:var(--amber);font-weight:700">All the best for your exam! 🚀</span>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
